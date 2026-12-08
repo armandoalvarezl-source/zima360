@@ -170,27 +170,27 @@
       '.success.animated-check .zima-confirm-head{flex-direction:column;text-align:center;gap:20px;padding-top:34px}.success.animated-check .zima-confirm-icon{width:84px;height:84px;border:0;background:#edf8f2;box-shadow:0 0 0 9px #f5fbf7;animation:zima-check-appear .45s ease-out both}.animated-check .zima-confirm-icon svg{width:64px;height:64px;fill:none;stroke:#16845d;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.animated-check .check-ring{stroke:#b8e0cb;stroke-dasharray:145;stroke-dashoffset:145;animation:zima-check-draw .6s ease-out .1s forwards}.animated-check .check-mark{stroke-dasharray:40;stroke-dashoffset:40;animation:zima-check-draw .4s ease-out .45s forwards}.success.animated-check .zima-confirm-body{text-align:center}.success.animated-check .zima-confirm-actions{justify-content:center}.success.animated-check .zima-confirm-btn.primary{min-width:160px}',
       '@keyframes zima-check-appear{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}@keyframes zima-check-draw{to{stroke-dashoffset:0}}',
       '@media(prefers-reduced-motion:reduce){.success.animated-check .zima-confirm-icon{animation:none}.animated-check .check-ring,.animated-check .check-mark{animation:none;stroke-dashoffset:0}}',
-      '.zima-confirm-backdrop.zima-logout-dialog{background:rgba(3,20,29,.76);backdrop-filter:blur(12px)}',
-      '.zima-logout-dialog .zima-confirm-card{position:relative;width:min(480px,100%);max-height:calc(100dvh - 40px);overflow-y:auto;box-sizing:border-box;border:1px solid #ffffff25;border-radius:26px;background:radial-gradient(ellipse at 50% 0,#125867 0,transparent 65%),#062d3a;color:#fff;box-shadow:0 32px 100px #00151bc9;animation:zima-logout-enter .35s ease-out both}',
-      '.zima-logout-dialog .zima-confirm-card:before{height:3px;background:linear-gradient(90deg,transparent,#f7c600,transparent)}',
-      '.zima-logout-dialog .zima-confirm-head{flex-direction:column;align-items:center;gap:26px;padding:42px 28px 14px;text-align:center}',
-      '.zima-logout-dialog .zima-confirm-icon{position:relative;width:92px;height:92px;border-radius:28px;border:1px solid #f7c60060;background:linear-gradient(145deg,#f7c60026,#f7c60008);color:#f7c600;box-shadow:0 0 0 10px #ffffff03,0 0 60px #f7c60012}',
-      '.zima-logout-dialog .zima-confirm-icon svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}',
-      '.zima-logout-dialog .zima-confirm-icon .logout-arrow{animation:zima-logout-arrow 2.4s ease-in-out infinite}',
-      '.zima-logout-eyebrow{margin:0 0 10px;color:#f7c600;font-size:10px;font-weight:750;letter-spacing:2.5px}',
-      '.zima-logout-dialog .zima-confirm-title{color:#fff;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.8px}',
-      '.zima-logout-dialog .zima-confirm-body{padding:0 32px 28px;text-align:center;color:#bcd1d8;font-size:14px;line-height:1.7}',
-      '.zima-logout-dialog .zima-confirm-message{max-width:360px;margin:auto}',
-      '.zima-logout-dialog .zima-confirm-detail{margin-top:22px;padding:12px 16px;border:1px solid #ffffff14;border-radius:12px;background:#ffffff06;color:#e0edf0;font-size:12px;font-weight:500;overflow-wrap:anywhere}',
-      '.zima-logout-dialog .zima-confirm-actions{padding:22px 28px 28px;gap:10px;background:#001d282e;border-color:#ffffff12}',
-      '.zima-logout-dialog .zima-confirm-btn{flex:1;min-height:48px;border:1px solid #ffffff30;border-radius:12px;background:transparent;color:#e0edf0;font-size:12px;font-weight:650}',
-      '.zima-logout-dialog .zima-confirm-btn:hover{background:#ffffff0d}',
-      '.zima-logout-dialog .zima-confirm-btn.primary{background:#f7c600;border-color:#f7c600;color:#062d3a;box-shadow:0 6px 20px #f7c60016}',
-      '.zima-logout-dialog .zima-confirm-btn.primary:hover{background:#ffda3d;border-color:#ffda3d}',
-      '.zima-logout-dialog .zima-confirm-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}',
-      '@keyframes zima-logout-enter{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}',
-      '@keyframes zima-logout-arrow{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}',
-      '@media(prefers-reduced-motion:reduce){.zima-logout-dialog .zima-confirm-card,.zima-logout-dialog .zima-confirm-icon .logout-arrow{animation:none}}',
+      '.zima-confirm-backdrop.zima-logout-dialog{background:rgba(8,17,30,.5);backdrop-filter:blur(3px)}',
+      '.zima-logout-dialog .zima-confirm-card{width:min(420px,100%);border-color:#d9e1ea;border-radius:14px;background:#fff;color:#172b43;box-shadow:0 22px 60px rgba(8,17,30,.22);animation:none}',
+      '.zima-logout-dialog .zima-confirm-card:before{height:4px;background:#0b5871}',
+      '.zima-logout-dialog .zima-confirm-head{align-items:center;gap:13px;padding:22px 22px 12px;text-align:left}',
+      '.zima-logout-dialog .zima-confirm-icon{width:42px;height:42px;border-radius:11px;border-color:#dce7ef;background:#f1f6f9;color:#0b5871}',
+      '.zima-logout-dialog .zima-confirm-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
+      '.zima-logout-dialog .zima-confirm-icon .logout-arrow{animation:none}',
+      '.zima-logout-dialog .zima-confirm-title{color:#172b43;font-size:19px;font-weight:750;letter-spacing:-.2px}',
+      '.zima-logout-dialog .zima-confirm-body{padding:0 22px 20px 77px;color:#64748b;font-size:13px;line-height:1.55}',
+      '.zima-logout-dialog .zima-confirm-message{max-width:none}',
+      '.zima-logout-dialog .zima-confirm-detail{margin-top:10px;padding:8px 10px;border:1px solid #e5ebf1;border-radius:8px;background:#f8fafc;color:#5c6e82;font-size:11px;font-weight:600}',
+      '.zima-logout-dialog .zima-confirm-actions{justify-content:flex-end;padding:14px 22px 18px;gap:8px;background:#fff;border-color:#edf1f5}',
+      '.zima-logout-dialog .zima-confirm-btn{flex:0 0 auto;min-height:38px;border-color:#d5dee8;border-radius:8px;background:#fff;color:#53677d;font-size:12px;font-weight:650}',
+      '.zima-logout-dialog .zima-confirm-btn:hover{background:#f5f8fa}',
+      '.zima-logout-dialog .zima-confirm-btn.primary{background:#0b5871;border-color:#0b5871;color:#fff;box-shadow:none}',
+      '.zima-logout-dialog .zima-confirm-btn.primary:hover{background:#08465d;border-color:#08465d}',
+      '.zima-logout-dialog .zima-confirm-btn:focus-visible{outline:3px solid #80aebd;outline-offset:2px}',
+      'body.rio-magdalena-theme .zima-logout-dialog .zima-confirm-card:before{background:#76b82a}',
+      'body.rio-magdalena-theme .zima-logout-dialog .zima-confirm-icon{border-color:#e0ebd5;background:#f2f8e9;color:#5d9820}',
+      'body.rio-magdalena-theme .zima-logout-dialog .zima-confirm-btn.primary{background:#5d9820;border-color:#5d9820}',
+      'body.rio-magdalena-theme .zima-logout-dialog .zima-confirm-btn.primary:hover{background:#4c801a;border-color:#4c801a}',
       '@media(max-width:560px){.zima-confirm-actions{flex-direction:column-reverse}.zima-confirm-btn{width:100%}}'
     ].join('');
     document.head.appendChild(style);
@@ -261,7 +261,7 @@
         '<div class="zima-confirm-card" role="' + (options.tone === 'warning' ? 'alertdialog' : 'dialog') + '" aria-modal="true" aria-labelledby="zimaConfirmTitle" aria-describedby="zimaConfirmMessage">' +
           '<div class="zima-confirm-head">' +
             '<div class="zima-confirm-icon" aria-hidden="true">' + (options.tone === 'logout' ? '<svg viewBox="0 0 32 32"><path d="M14 5H7a2 2 0 0 0-2 2v18a2 2 0 0 0 2 2h7"/><g class="logout-arrow"><path d="M12 16h15m-6-6 6 6-6 6"/></g></svg>' : options.tone === 'success' ? (options.animatedCheck ? '<svg viewBox="0 0 56 56"><circle class="check-ring" cx="28" cy="28" r="23"/><path class="check-mark" d="m16 28 8 8 16-17"/></svg>' : '&#10003;') : '!') + '</div>' +
-            '<div>' + (options.tone === 'logout' ? '<div class="zima-logout-eyebrow">HASTA PRONTO</div>' : '') + '<h2 class="zima-confirm-title" id="zimaConfirmTitle">' + escapeHtml(title) + '</h2></div>' +
+            '<div><h2 class="zima-confirm-title" id="zimaConfirmTitle">' + escapeHtml(title) + '</h2></div>' +
           '</div>' +
           '<div class="zima-confirm-body">' +
             '<div class="zima-confirm-message" id="zimaConfirmMessage">' + escapeHtml(message) + '</div>' +
@@ -358,11 +358,11 @@
 
     return confirmDialog({
       tone: 'logout',
-      title: options.title || '¿Cerramos por hoy?',
-      message: options.message || 'Gracias por ser parte del equipo. Antes de salir, asegúrate de guardar los cambios pendientes.',
-      detail: options.detail || '',
+      title: options.title || 'Cerrar sesi\u00f3n',
+      message: options.message || '\u00bfQuieres cerrar tu sesi\u00f3n en este dispositivo?',
+
       confirmText: options.confirmText || 'Cerrar sesi\u00f3n',
-      cancelText: options.cancelText || 'Seguir aquí',
+      cancelText: options.cancelText || 'Cancelar',
       danger: false
     }).then(function (ok) {
       if (!ok) return false;
@@ -586,95 +586,46 @@
       icons.href = 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css';
       document.head.appendChild(icons);
     }
+    const supportTarget = 'soporte.html';
     const style = document.createElement('style');
     style.textContent = [
-      '#zimaSupportLauncher .support-fab{position:fixed;right:24px;bottom:24px;z-index:1050;width:54px;height:54px;border:1px solid #ffffff50;border-radius:50%;background:#0f6552;color:white;display:grid;place-items:center;box-shadow:0 6px 22px #103e3733;cursor:pointer;font-size:23px}',
+      '#zimaSupportLauncher .support-fab{position:fixed;right:24px;bottom:24px;z-index:1050;width:54px;height:54px;border:1px solid #ffffff50;border-radius:50%;background:#0f6552;color:white;display:grid;place-items:center;box-shadow:0 6px 22px #103e3733;cursor:pointer}',
       '#zimaSupportLauncher .support-fab:hover{background:#104c40}',
       '#zimaSupportLauncher .support-fab svg{display:block;width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}',
-      '#zimaSupportLauncher .support-fab[hidden]{display:none}',
-      '#zimaSupportLauncher button:focus-visible{outline:3px solid #81cbb1;outline-offset:4px}',
-      '#zimaSupportModal{position:fixed;inset:0;z-index:2100;background:#0b201b80;backdrop-filter:blur(5px);padding:24px;display:flex;align-items:center;justify-content:center}',
-      '#zimaSupportModal[hidden]{display:none}',
-      '#zimaSupportModal .support-dialog{width:min(1180px,100%);height:min(900px,94dvh);background:#f3f6f5;border-radius:18px;overflow:hidden;box-shadow:0 28px 90px #071d1c55;display:flex;flex-direction:column}',
-      '#zimaSupportModal .support-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;background:white;border-bottom:1px solid #e0e8e2}',
-      '#zimaSupportModal h2{font:650 18px "Segoe UI",Arial,sans-serif;color:#153c31;margin:0}',
-      '#zimaSupportModal .support-close{display:grid;place-items:center;width:36px;height:36px;border-radius:8px;border:1px solid #dce7e0;color:#345b4b;background:white;font-size:24px;cursor:pointer}',
-      '#zimaSupportFrame{width:100%;flex:1;min-height:0;border:0;background:#f3f6f5}',
-      '@media(max-width:700px){#zimaSupportLauncher .support-fab{right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:48px;height:48px}#zimaSupportModal{padding:8px}#zimaSupportModal .support-dialog{height:96dvh;border-radius:12px}}',
+      '#zimaSupportLauncher a:focus-visible{outline:3px solid #81cbb1;outline-offset:4px}',
+      '@media(max-width:700px){#zimaSupportLauncher .support-fab{right:16px;bottom:calc(86px + env(safe-area-inset-bottom,0px));width:48px;height:48px}}',
       '@media print{#zimaSupportLauncher{display:none!important}}'
     ].join('');
     document.head.appendChild(style);
     const wrapper = document.createElement('div');
     wrapper.id = 'zimaSupportLauncher';
     wrapper.className = 'no-print';
-    wrapper.innerHTML = '<button class="support-fab" type="button" aria-label="Abrir soporte ZimaTicket" title="Soporte · ZimaTicket" aria-haspopup="dialog" aria-controls="zimaSupportModal" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H3v6h4v-6H4Zm16 0h1v6h-4v-6h3Zm0 6v1a2 2 0 0 1-2 2h-4"/><path d="M10 21h4"/></svg></button>' +
-      '<div id="zimaSupportModal" hidden><section class="support-dialog" role="dialog" aria-modal="true" aria-labelledby="zimaSupportTitle"><div class="support-dialog-head"><h2 id="zimaSupportTitle">ZimaTicket · Centro de soporte</h2><button class="support-close" type="button" aria-label="Cerrar soporte">&times;</button></div><iframe id="zimaSupportFrame" title="Portal de soporte ZimaTicket"></iframe></section></div>';
+    wrapper.innerHTML = '<a class="support-fab" href="' + supportTarget + '" aria-label="Ir a ZimaTicket" title="ZimaTicket"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H3v6h4v-6H4Zm16 0h1v6h-4v-6h3Zm0 6v1a2 2 0 0 1-2 2h-4"/><path d="M10 21h4"/></svg></a>';
     document.body.appendChild(wrapper);
-    const modal = document.getElementById('zimaSupportModal');
-    const frame = document.getElementById('zimaSupportFrame');
     const launcher = wrapper.querySelector('.support-fab');
-    const closeButton = wrapper.querySelector('.support-close');
-    let previousFocus;
-    let previousOverflow = '';
-    let backgrounds = [];
     function openSupport() {
-      if (/^(ADMIN|ADMINISTRADOR|SOPORTE)$/.test(String(session.rol).trim().toUpperCase()) && !/\/soporte\.html$/i.test(location.pathname)) {
-        window.location.href = 'control-soporte.html#tickets';
-        return;
-      }
       document.dispatchEvent(new Event('zima-support-opened'));
       if (/\/soporte\.html$/i.test(location.pathname)) {
         const subject = document.getElementById('subject');
         if (subject) subject.focus();
         return;
       }
-      if (!modal.hidden) return;
-      previousFocus = document.activeElement;
-      previousOverflow = document.body.style.overflow;
-      backgrounds = Array.from(document.body.children).filter(el => el !== wrapper).map(el => [el, el.inert]);
-      backgrounds.forEach(([el]) => { el.inert = true; });
-      launcher.hidden = true;
-      modal.hidden = false;
-      launcher.setAttribute('aria-expanded', 'true');
-      document.body.style.overflow = 'hidden';
-      if (!frame.getAttribute('src')) frame.src = 'soporte.html?embed=1';
-      closeButton.focus();
+      window.location.href = supportTarget;
     }
-    function closeSupport() {
-      if (modal.hidden) return;
-      modal.hidden = true;
-      launcher.hidden = false;
-      launcher.setAttribute('aria-expanded', 'false');
-      backgrounds.forEach(([el, inert]) => { el.inert = inert; });
-      backgrounds = [];
-      document.body.style.overflow = previousOverflow;
-      if (previousFocus && previousFocus.isConnected) previousFocus.focus();
-      else launcher.focus();
-    }
-    launcher.addEventListener('click', openSupport);
-    closeButton.addEventListener('click', closeSupport);
-    modal.addEventListener('click', event => { if (event.target === modal) closeSupport(); });
-    document.addEventListener('keydown', event => {
-      if (modal.hidden) return;
-      if (event.key === 'Escape') { event.preventDefault(); event.stopImmediatePropagation(); closeSupport(); }
-      if (event.key === 'Tab' && event.shiftKey && document.activeElement === closeButton) { event.preventDefault(); frame.focus(); }
-      else if (event.key === 'Tab' && !event.shiftKey && document.activeElement === frame) { event.preventDefault(); closeButton.focus(); }
-    }, true);
-    window.addEventListener('message', event => {
-      if (event.source === frame.contentWindow && event.origin === location.origin && event.data && event.data.type === 'zima-support-close') closeSupport();
-    });
-    document.addEventListener('click', event => {
-      const link = event.target.closest && event.target.closest('a[href="soporte.html"]');
-      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault(); openSupport();
+    launcher.addEventListener('click', event => {
+      if (/\/soporte\.html$/i.test(location.pathname)) {
+        event.preventDefault();
+        openSupport();
+      } else {
+        document.dispatchEvent(new Event('zima-support-opened'));
+      }
     });
     installAdminTicketNotifications(launcher, openSupport);
   }
-
   function installAdminTicketNotifications(launcher, openSupport) {
     const session = getSupportSession();
     if (!session.token || !/^(ADMIN|ADMINISTRADOR|SOPORTE)$/.test(String(session.rol).trim().toUpperCase()) || /\/login(?:-soporte)?\.html$/i.test(location.pathname)) return;
-    const endpoint = 'https://script.google.com/macros/s/AKfycbxtUVnS29d-Oo976b6poyXAIxahCLK5tIgXkKBfa_g_zrEP_dCYWVac8XCy22w3_1xsJQ/exec';
+    const endpoint = 'https://script.google.com/macros/s/AKfycbwh-qYZ-S5j8NkWAw0Vv8AbBejyRqcbGwsBZqlpcNqnTVIAYUctODytezRAE7dXXMB3GQ/exec';
     const key = 'ZIMA_ADMIN_TICKETS_REVIEWED:' + String(session.usuario).trim().toLowerCase();
     let seen = new Set();
     try {
@@ -688,8 +639,6 @@
     async function ring() {
       if (!attention.length || document.hidden || getSupportSession().token !== session.token) return;
       if (Date.now() - lastRing < 15000) return;
-      const modal = document.getElementById('zimaSupportModal');
-      if (modal && !modal.hidden) return;
       const Audio = window.AudioContext || window.webkitAudioContext;
       if (!Audio) return;
       try {
@@ -797,9 +746,8 @@
         attention = fresh;
         if (!pending.length) alert.hidden = true;
         if (!fresh.length) return;
-        // Esperar a que el administrador cierre soporte para evitar avisos sobre el formulario.
-        const modal = document.getElementById('zimaSupportModal');
-        if ((modal && !modal.hidden) || /\/soporte\.html$/i.test(location.pathname)) { acknowledge(); return; }
+        // No mostrar avisos encima del formulario mientras se registran tickets.
+        if (/\/soporte\.html$/i.test(location.pathname)) { acknowledge(); return; }
         if (fresh.every(row => notified.has(String(row.id)))) return;
         alert.querySelector('strong').textContent = fresh.length === 1 ? 'Nuevo ZimaTicket' : fresh.length + ' nuevos ZimaTickets';
         alert.querySelector('p').textContent = fresh.length === 1
@@ -1035,7 +983,7 @@
   }
 
   window.ZimaUI = {
-    apiUrl: 'https://script.google.com/macros/s/AKfycbxtUVnS29d-Oo976b6poyXAIxahCLK5tIgXkKBfa_g_zrEP_dCYWVac8XCy22w3_1xsJQ/exec',
+    apiUrl: 'https://script.google.com/macros/s/AKfycbwh-qYZ-S5j8NkWAw0Vv8AbBejyRqcbGwsBZqlpcNqnTVIAYUctODytezRAE7dXXMB3GQ/exec',
     busy: busy,
     clearSession: clearSession,
     closeModal: closeModal,

@@ -1,21 +1,33 @@
 (function(){
   'use strict';
-  const API_URL='https://script.google.com/macros/s/AKfycbxtUVnS29d-Oo976b6poyXAIxahCLK5tIgXkKBfa_g_zrEP_dCYWVac8XCy22w3_1xsJQ/exec';
+  const API_URL='https://script.google.com/macros/s/AKfycbwh-qYZ-S5j8NkWAw0Vv8AbBejyRqcbGwsBZqlpcNqnTVIAYUctODytezRAE7dXXMB3GQ/exec';
   const $=id=>document.getElementById(id);
   const esc=ZimaUI.escapeHtml;
   const session=ZimaUI.getSupportSession();
+  const supportEmail=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(session.email||''))?String(session.email).trim():'';
+  const esRioMagdalena=String(session.peaje||session.office||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes('santa isabel');
+  document.body.classList.toggle('rio-magdalena-theme',esRioMagdalena);
+  const logoConcesionaria=$('supportConcessionLogo');
+  if(logoConcesionaria){logoConcesionaria.src=esRioMagdalena?'img/logo-autopista-rio-magdalena.svg':'img/logo-ani.png';logoConcesionaria.alt=esRioMagdalena?'Autopista R\u00edo Magdalena':'ANI';}
+  const logoPair=logoConcesionaria&&logoConcesionaria.closest('.brand-logo-pair');
+  const brandBlock=logoPair&&logoPair.closest('.brand-block');
+  if(logoPair){logoPair.classList.toggle('rio-magdalena',esRioMagdalena);logoPair.setAttribute('aria-label',esRioMagdalena?'Logo de Autopista Río Magdalena':'Logos de ZIMA 360 y ANI');}
+  if(brandBlock)brandBlock.classList.toggle('rio-magdalena',esRioMagdalena);
+  $('supportOffice').textContent=session.peaje||session.office||'Peaje no asignado';
+  $('sessionName').textContent=session.nombre||session.usuario||'Usuario ZIMA';
+  $('supportRole').textContent=session.rol||'Peaje';
+  const globalOffice=!session.peaje||['TODOS','ADMINISTRACION CENTRAL','ADMINISTRACIÓN CENTRAL'].includes(String(session.peaje).trim().toUpperCase());
+  const adminLink=document.querySelector('.admin-only');
+  if(adminLink)adminLink.hidden=!(['ADMIN','ADMINISTRADOR'].includes(String(session.rol).toUpperCase())&&globalOffice);
   if(new URLSearchParams(location.search).get('embed')==='1'){
     document.body.classList.add('embedded-support');
     if(/^(SOPORTE|ADMIN|ADMINISTRADOR)$/.test(String(session.rol).toUpperCase())){
       document.body.classList.add('control-ticket-inbox');
-      document.querySelector('.hero h1').textContent='Bandeja de tickets';
-      document.querySelector('.hero p').textContent='Consulta los casos, responde al equipo y actualiza su estado.';
+      const heroTitle=document.querySelector('.hero h1');
+      const heroDescription=document.querySelector('.hero p');
+      if(heroTitle)heroTitle.textContent='Bandeja de tickets';
+      if(heroDescription)heroDescription.textContent='Consulta los casos, responde al equipo y actualiza su estado.';
     }
-    document.addEventListener('keydown',event=>{
-      if(event.key==='Escape' && !$('ticketDialog').open && !document.querySelector('.zima-confirm-backdrop.open')){
-        window.parent.postMessage({type:'zima-support-close'},location.origin);
-      }
-    });
   }
   let tickets=[];
   let admin=false;
@@ -59,8 +71,13 @@
     $('openCount').textContent=tickets.filter(t=>t.estado==='ABIERTO').length;
     $('progressCount').textContent=tickets.filter(t=>t.estado==='EN_PROCESO').length;
     $('resolvedCount').textContent=tickets.filter(t=>t.estado==='RESUELTO').length;
-    const rows=tickets.filter(t=>!$('status').value || t.estado===$('status').value);
-    $('tickets').innerHTML=rows.length?rows.map(t=>`<article class="ticket"><div class="ticket-top"><span class="ticket-id">${esc(t.id)}</span><span class="badge ${labels[t.estado]?t.estado:''}">${esc(labels[t.estado]||t.estado)}</span></div><h3>${esc(t.titulo)}</h3><div class="meta">${esc(t.peaje)} · ${esc(t.categoria)} · ${esc(t.prioridad)}${admin?' · '+esc(t.nombre||t.usuario):''}</div><button type="button" class="secondary conversation-button" data-ticket="${esc(t.id)}">Ver conversación y responder</button></article>`).join(''):'<p class="empty">No hay tickets en este estado.</p>';
+    const query=($('ticketSearch')?.value||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+    const rows=tickets.filter(t=>{
+      const matchesStatus=!$('status').value || t.estado===$('status').value;
+      const searchText=[t.id,t.titulo,t.categoria,t.peaje].join(' ').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+      return matchesStatus && (!query || searchText.includes(query));
+    });
+    $('tickets').innerHTML=rows.length?rows.map(t=>`<article class="ticket"><div class="ticket-top"><span class="ticket-id"><i class="bi bi-hash" aria-hidden="true"></i>${esc(t.id)}</span><span class="badge ${labels[t.estado]?t.estado:''}">${esc(labels[t.estado]||t.estado)}</span></div><h3>${esc(t.titulo)}</h3><div class="ticket-tags"><span>${esc(t.categoria)}</span><span class="priority-tag ${String(t.prioridad).toUpperCase()==='ALTA'?'priority-high':''}">${esc(t.prioridad)}</span>${t.peaje?`<span><i class="bi bi-geo-alt" aria-hidden="true"></i> ${esc(t.peaje)}</span>`:''}${admin?`<span>${esc(t.nombre||t.usuario)}</span>`:''}</div><button type="button" class="secondary conversation-button" data-ticket="${esc(t.id)}"><span>Ver conversación</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></button></article>`).join(''):'<div class="empty"><span class="empty-illustration" aria-hidden="true"><i class="bi bi-folder2-open"></i><i class="bi bi-search"></i></span><strong>No encontramos tickets</strong><span>Prueba con otro término o cambia el filtro.</span></div>';
   }
   let currentTicketId='';
   let replyId=requestId();
@@ -107,17 +124,17 @@
   }
   $('ticketForm').addEventListener('submit',async event=>{
     event.preventDefault();if(sending)return;
-    sending=true;$('submitTicket').disabled=true;$('submitTicket').textContent='Registrando…';
+    sending=true;$('submitTicket').disabled=true;$('submitTicket').innerHTML='<i class="bi bi-arrow-repeat" aria-hidden="true"></i> Registrando…';
     try{
       const r=await api('crearticket',{requestId:submissionId,titulo:$('subject').value.trim(),mensaje:$('description').value.trim(),email:$('email').value.trim(),categoria:$('category').value,prioridad:$('priority').value},true);
       if(!r || !r.ok)throw Error(r && r.error || 'No se confirmó el registro. Reintente con el mismo formulario.');
-      submissionId=requestId();$('ticketForm').reset();$('email').value=session.email || '';
+      submissionId=requestId();$('ticketForm').reset();$('email').value=supportEmail;
       const message=r.correoEnviado===false?r.mensaje:r.yaRegistrado?'Su ticket ya estaba registrado. Puede consultar su estado en esta página.':'Su caso quedó registrado y se envió el aviso por correo a soporte. Puede consultar los avances en esta página.';
       ZimaUI.notice('notice','Ticket '+r.id+'. '+message,r.correoEnviado===false?'error':'success');
       await load();
       await ZimaUI.confirm({tone:'success',danger:false,title:'ZimaTicket registrado',message:message,detail:r.id,confirmText:'Entendido',cancelText:'Cerrar'});
     }catch(e){ZimaUI.notice('notice',e.message==='Failed to fetch'?'No se pudo confirmar el envío. Pulse Crear ZimaTicket para reintentar; se conservará la identificación del caso.':e.message,'error');}
-    finally{sending=false;$('submitTicket').disabled=false;$('submitTicket').textContent='Crear ZimaTicket ↗';}
+    finally{sending=false;$('submitTicket').disabled=false;$('submitTicket').innerHTML='<i class="bi bi-send" aria-hidden="true"></i> Enviar solicitud';}
   });
   $('replyForm').addEventListener('submit',async event=>{
     event.preventDefault();if(replying)return;
@@ -135,9 +152,8 @@
     }catch(e){ZimaUI.notice('conversationNotice',e.message,'error');}
     finally{replying=false;$('sendReply').disabled=false;$('replyMessage').disabled=false;$('replyState').disabled=false;}
   });
-  $('refresh').addEventListener('click',load);$('status').addEventListener('change',render);
-  $('sessionName').textContent=session.nombre || session.usuario;
-  $('email').value=session.email || '';
+  $('refresh').addEventListener('click',load);$('status').addEventListener('change',render);$('ticketSearch').addEventListener('input',render);
+  $('email').value=supportEmail;$('email').defaultValue=supportEmail;
   if(!session.token){$('submitTicket').disabled=true;ZimaUI.notice('notice','Inicie sesión para registrar y consultar sus tickets.','error');$('tickets').innerHTML='<p class="empty"><a href="login.html">Iniciar sesión</a></p>';}
   else void load();
 })();

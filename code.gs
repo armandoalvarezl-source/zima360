@@ -1,5 +1,5 @@
 const ZIMA = {
-  VERSION: '2.0.0',
+  VERSION: '3.0.0',
 
   SPREADSHEET_PROPERTY: 'ZIMA_SPREADSHEET_ID',
 
@@ -8,6 +8,7 @@ const ZIMA = {
   SHEET_CONFIG: 'CONFIG',
   SHEET_USUARIOS: 'USUARIOS',
   SHEET_SOPORTE: 'SOPORTE',
+  SHEET_TRANSBANK: 'CONTROL_TRANSBANK',
 
   SESSION_PREFIX: 'ZIMA_SESSION_',
   SESSION_SECONDS: 21600, // 6 horas
@@ -71,6 +72,13 @@ const ZIMA = {
     'navegador',
     'captura',
     'estado'
+  ],
+
+  TRANSBANK_HEADERS: [
+    'ID', 'FECHA', 'PEAJE', 'PLANILLA_ID', 'CODIGO_PLANILLA',
+    'VALOR_PLANILLA', 'TULA', 'BILLETES', 'SOBRANTE', 'FALTANTE',
+    'OBSERVACION', 'ESTADO', 'CREADO_POR', 'CREADO_POR_NOMBRE', 'CREADO_EN',
+    'CERTIFICADO_POR', 'CERTIFICADO_POR_NOMBRE', 'CERTIFICADO_EN', 'NOTA_CERTIFICACION'
   ]
 };
 
@@ -137,6 +145,9 @@ function setupSistema() {
   const soporte =
     prepararHojaSoporte_(ss);
 
+  const transbank =
+    prepararHojaTransbank_(ss);
+
   const configActual =
     leerConfigMap_(
       config
@@ -153,6 +164,7 @@ function setupSistema() {
     ['HOJA_CONFIG', ZIMA.SHEET_CONFIG],
     ['HOJA_USUARIOS', ZIMA.SHEET_USUARIOS],
     ['HOJA_SOPORTE', ZIMA.SHEET_SOPORTE],
+    ['HOJA_TRANSBANK', ZIMA.SHEET_TRANSBANK],
     ['WEB_APP_URL', obtenerWebAppUrl_() || ''],
     [
       'CORREOS_NOTIFICACION',
@@ -187,7 +199,8 @@ function setupSistema() {
       auditoria: auditoria.getName(),
       config: config.getName(),
       usuarios: usuarios.getName(),
-      soporte: soporte.getName()
+      soporte: soporte.getName(),
+      transbank: transbank.getName()
     }
   };
 }
@@ -566,6 +579,32 @@ function prepararHojaSoporte_(ss) {
       .setFontWeight('bold');
   }
 
+  return sh;
+}
+
+function prepararHojaTransbank_(ss) {
+  let sh = ss.getSheetByName(ZIMA.SHEET_TRANSBANK);
+  if (!sh) sh = ss.insertSheet(ZIMA.SHEET_TRANSBANK);
+  if (sh.getLastRow() === 0) {
+    sh.getRange(1, 1, 1, ZIMA.TRANSBANK_HEADERS.length).setValues([ZIMA.TRANSBANK_HEADERS]);
+    sh.setFrozenRows(1);
+    sh.getRange(1, 1, 1, ZIMA.TRANSBANK_HEADERS.length).setFontWeight('bold');
+  } else {
+    const headers = sh.getRange(1, 1, 1, Math.max(sh.getLastColumn(), 1)).getValues()[0].map(String);
+    ZIMA.TRANSBANK_HEADERS.forEach(function(header) {
+      if (headers.indexOf(header) === -1) {
+        sh.getRange(1, sh.getLastColumn() + 1).setValue(header).setFontWeight('bold');
+        headers.push(header);
+      }
+    });
+  }
+  sh.setFrozenRows(1);
+  const headersNow = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+  const rowsAvailable = Math.max(sh.getLastRow() - 1, 1);
+  ['VALOR_PLANILLA','TULA','BILLETES','SOBRANTE','FALTANTE'].forEach(function(header) {
+    const col = headersNow.indexOf(header) + 1;
+    if (col > 0) sh.getRange(2, col, rowsAvailable).setNumberFormat('$ #,##0');
+  });
   return sh;
 }
 
@@ -1389,7 +1428,8 @@ function crearUsuarioInterno_(datos) {
     rol !== 'ADMINISTRADOR' &&
     rol !== 'INTERVENTORIA' &&
     rol !== 'SOPORTE' &&
-    rol !== 'PEAJE'
+    rol !== 'PEAJE' &&
+    rol !== 'JEFE'
   ) {
     throw new Error(
       'Rol no válido.'
@@ -1556,7 +1596,8 @@ function actualizarUsuarioInterno_(datos) {
     rol !== 'ADMINISTRADOR' &&
     rol !== 'INTERVENTORIA' &&
     rol !== 'SOPORTE' &&
-    rol !== 'PEAJE'
+    rol !== 'PEAJE' &&
+    rol !== 'JEFE'
   ) {
     throw new Error(
       'Rol no válido.'
@@ -2522,7 +2563,9 @@ function doGet(e) {
       action === 'create' ||
       action === 'update' ||
       action === 'delete' ||
-      action === 'permanentdelete'
+      action === 'permanentdelete' ||
+      action === 'savetransbank' ||
+      action === 'certificartransbank'
     ) {
 
       return jsonOutput_(
@@ -2799,7 +2842,7 @@ function apiGet(params) {
       .toLowerCase();
 
   if (['usuarios','auditoria'].indexOf(action) >= 0) return accionAccesos_(action, params);
-  if (['list','get','dashboard'].indexOf(action) >= 0) {
+  if (['list','get','dashboard','listtransbank'].indexOf(action) >= 0) {
     const ctx = obtenerContextoUsuario_(params);
     if (!ctx.ok) return ctx;
     if (esUsuarioSoporte_(ctx.sesion)) return {ok:false,error:'Soporte no tiene acceso a valores ni planillas.'};
@@ -2830,6 +2873,9 @@ function apiGet(params) {
       return obtenerDashboard_(
         params
       );
+
+    case 'listtransbank':
+      return listarControlTransbank_(params);
 
     case 'peajes':
 
@@ -2942,6 +2988,7 @@ function apiPost(data) {
     const ctx = obtenerContextoUsuario_(data);
     if (!ctx.ok) return ctx;
     if (esUsuarioSoporte_(ctx.sesion)) return {ok:false,error:'Soporte no puede crear, editar, anular ni eliminar planillas.'};
+    if (esUsuarioJefe_(ctx.sesion)) return {ok:false,error:'El perfil de jefatura solo puede consultar planillas e informes.'};
   }
 
   switch (action) {
@@ -2973,6 +3020,12 @@ function apiPost(data) {
 
     case 'permanentdelete':
       return eliminarPlanillaDefinitivamente_(data);
+
+    case 'savetransbank':
+      return guardarControlTransbank_(data);
+
+    case 'certificartransbank':
+      return certificarControlTransbank_(data);
 
     case 'soporte':
     case 'reportarsoporte':
@@ -3805,6 +3858,144 @@ function listarPlanillas_(params) {
   };
 }
 
+function leerRegistrosTransbank_() {
+  const sh = prepararHojaTransbank_(getSpreadsheet_());
+  if (sh.getLastRow() < 2) return [];
+  const values = sh.getRange(1, 1, sh.getLastRow(), sh.getLastColumn()).getValues();
+  const headers = values.shift().map(function(h) { return String(h || '').trim(); });
+  return values.map(function(row, index) {
+    const item = {rowNumber:index + 2};
+    headers.forEach(function(header, i) { item[header] = row[i]; });
+    return item;
+  }).filter(function(item) { return String(item.ID || '').trim(); });
+}
+
+function listarControlTransbank_(params) {
+  const ctx = obtenerContextoUsuario_(params || {});
+  if (!ctx.ok) return ctx;
+  const sesion = ctx.sesion;
+  if (esUsuarioSoporte_(sesion)) return {ok:false,error:'Soporte no tiene acceso a valores.'};
+  const registros = leerRegistrosTransbank_();
+  const accesibles = registros.filter(function(r) {
+    return esUsuarioGlobal_(sesion) || normalizarPeaje_(r.PEAJE) === normalizarPeaje_(sesion.peaje);
+  });
+  const rows = accesibles.map(function(r) {
+    const total = number_(r.VALOR_PLANILLA);
+    const tula = number_(r.TULA);
+    const billetes = number_(r.BILLETES);
+    const sobrante = number_(r.SOBRANTE);
+    const faltante = number_(r.FALTANTE);
+    return {
+      id:String(r.ID), fecha:normalizeDateString_(r.FECHA), peaje:String(r.PEAJE || ''),
+      planillaId:String(r.PLANILLA_ID || ''), codigoPlanilla:String(r.CODIGO_PLANILLA || ''),
+      valorPlanilla:total, tula:tula, billetes:billetes, sobrante:sobrante, faltante:faltante,
+      netoTransbank:sobrante - faltante, diferenciaPlanilla:total - (tula + billetes),
+      observacion:String(r.OBSERVACION || ''), estado:String(r.ESTADO || 'PENDIENTE'),
+      creadoPor:String(r.CREADO_POR || ''), creadoPorNombre:String(r.CREADO_POR_NOMBRE || ''),
+      creadoEn:r.CREADO_EN ? new Date(r.CREADO_EN).toISOString() : '',
+      certificadoPor:String(r.CERTIFICADO_POR || ''), certificadoPorNombre:String(r.CERTIFICADO_POR_NOMBRE || ''),
+      certificadoEn:r.CERTIFICADO_EN ? new Date(r.CERTIFICADO_EN).toISOString() : '',
+      notaCertificacion:String(r.NOTA_CERTIFICACION || '')
+    };
+  }).sort(function(a,b) { return String(b.fecha).localeCompare(String(a.fecha)); });
+  return {ok:true,rows:rows,usuario:sesion.usuario,nombre:sesion.nombre,rol:sesion.rol,peaje:sesion.peaje};
+}
+
+function guardarControlTransbank_(data) {
+  data = data || {};
+  const ctx = obtenerContextoUsuario_(data);
+  if (!ctx.ok) return ctx;
+  const sesion = ctx.sesion;
+  const rol = String(sesion.rol || '').trim().toUpperCase();
+  if (esUsuarioSoporte_(sesion) || esUsuarioJefe_(sesion) || !(rol === 'PEAJE' || esUsuarioAdministrador_(sesion))) {
+    return {ok:false,error:'Solo el personal del peaje y los administradores pueden registrar datos de TransBank.'};
+  }
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+  const planillaId = String(data.planillaId || '').trim();
+  if (!planillaId) return {ok:false,error:'Seleccione la planilla relacionada.'};
+  const shPlanillas = getPlanillasSheet_();
+  const planillaFound = findRowById_(shPlanillas, planillaId);
+  if (!planillaFound) return {ok:false,error:'No se encontró la planilla seleccionada.'};
+  const planilla = rowToObject_(shPlanillas, planillaFound.rowNumber);
+  if (!puedeAccederPlanilla_(sesion, planilla)) return {ok:false,error:'No puede registrar datos para ese peaje.'};
+  if (normalizarEstadoPlanilla_(planilla.estado) === 'ANULADA') return {ok:false,error:'No se pueden asociar valores a una planilla anulada.'};
+  const sobrante = number_(data.sobrante);
+  const faltante = number_(data.faltante);
+  if (sobrante < 0 || faltante < 0) return {ok:false,error:'Los valores de sobrante y faltante no pueden ser negativos.'};
+  const sh = prepararHojaTransbank_(getSpreadsheet_());
+  const existentes = leerRegistrosTransbank_();
+  const id = String(data.id || '').trim();
+  const existente = id ? existentes.find(function(r) { return String(r.ID) === id; }) : null;
+  if (existente && !esUsuarioGlobal_(sesion) && normalizarPeaje_(existente.PEAJE) !== normalizarPeaje_(sesion.peaje)) return {ok:false,error:'No puede corregir un registro de otro peaje.'};
+  if (id && !existente) return {ok:false,error:'No se encontró el registro de TransBank.'};
+  if (existente && String(existente.ESTADO).toUpperCase() === 'CERTIFICADO') return {ok:false,error:'Un registro certificado ya no se puede modificar.'};
+  if (existente && String(existente.CREADO_POR) !== String(sesion.usuario) && !esUsuarioAdministrador_(sesion)) return {ok:false,error:'Solo quien registró el dato puede corregirlo antes de certificarlo.'};
+  const duplicado = existentes.find(function(r) { return String(r.PLANILLA_ID) === planillaId && String(r.ID) !== id; });
+  if (duplicado) return {ok:false,error:'Esta planilla ya tiene un registro de TransBank. Abra ese registro para corregirlo.'};
+  const now = new Date();
+  const values = {
+    ID:existente ? id : Utilities.getUuid(),
+    FECHA:normalizeDateString_(planilla.fecha),
+    PEAJE:String(planilla.peaje || ''),
+    PLANILLA_ID:planillaId,
+    CODIGO_PLANILLA:String(planilla.codigo || ''),
+    VALOR_PLANILLA:number_(planilla.total),
+    TULA:number_(planilla.tula),
+    BILLETES:number_(planilla.billetes),
+    SOBRANTE:sobrante,
+    FALTANTE:faltante,
+    OBSERVACION:String(data.observacion || '').trim(),
+    ESTADO:'PENDIENTE',
+    CREADO_POR:existente ? existente.CREADO_POR : sesion.usuario,
+    CREADO_POR_NOMBRE:existente ? existente.CREADO_POR_NOMBRE : sesion.nombre,
+    CREADO_EN:existente ? existente.CREADO_EN : now,
+    CERTIFICADO_POR:'',CERTIFICADO_POR_NOMBRE:'',CERTIFICADO_EN:'',NOTA_CERTIFICACION:''
+  };
+  const headers = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0].map(String);
+  const rowValues = headers.map(function(header) { return values[header] == null ? '' : values[header]; });
+  if (existente) sh.getRange(existente.rowNumber, 1, 1, rowValues.length).setValues([rowValues]);
+  else sh.appendRow(rowValues);
+  registrarAuditoria_('TRANSBANK_REGISTRO', {id:values.ID,codigo:values.CODIGO_PLANILLA,usuario:sesion.usuario}, 'Valores TransBank registrados para ' + values.PEAJE + ' · sobrante ' + sobrante + ' · faltante ' + faltante);
+  return {ok:true,id:values.ID,message:'Datos de TransBank guardados.'};
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function certificarControlTransbank_(data) {
+  data = data || {};
+  const ctx = obtenerContextoUsuario_(data);
+  if (!ctx.ok) return ctx;
+  const sesion = ctx.sesion;
+  if (!(esUsuarioJefe_(sesion) || (esUsuarioAdministrador_(sesion) && esUsuarioGlobal_(sesion)))) return {ok:false,error:'Solo jefatura o un administrador global puede certificar estos valores.'};
+  const id = String(data.id || '').trim();
+  if (!id) return {ok:false,error:'Falta el registro que desea certificar.'};
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+  const sh = prepararHojaTransbank_(getSpreadsheet_());
+  const registro = leerRegistrosTransbank_().find(function(r) { return String(r.ID) === id; });
+  if (!registro) return {ok:false,error:'No se encontró el registro de TransBank.'};
+  if (String(registro.ESTADO).toUpperCase() === 'CERTIFICADO') return {ok:false,error:'Este registro ya está certificado.'};
+  const now = new Date();
+  const cambios = {
+    ESTADO:'CERTIFICADO', CERTIFICADO_POR:sesion.usuario,
+    CERTIFICADO_POR_NOMBRE:sesion.nombre || sesion.usuario,
+    CERTIFICADO_EN:now, NOTA_CERTIFICACION:String(data.nota || '').trim()
+  };
+  Object.keys(cambios).forEach(function(header) {
+    const col = ZIMA.TRANSBANK_HEADERS.indexOf(header) + 1;
+    sh.getRange(registro.rowNumber, col).setValue(cambios[header]);
+  });
+  registrarAuditoria_('TRANSBANK_CERTIFICADO', {id:id,codigo:registro.CODIGO_PLANILLA,usuario:sesion.usuario}, 'Valores TransBank certificados para ' + registro.PEAJE + ' · ' + String(data.nota || '').trim());
+  return {ok:true,id:id,message:'Valores certificados correctamente.'};
+  } finally {
+    lock.releaseLock();
+  }
+}
+
 
 /* ============================================================
    OBTENER UNA PLANILLA
@@ -4164,6 +4355,10 @@ function esUsuarioSoporte_(sesion) {
   return String(sesion && sesion.rol || '').trim().toUpperCase() === 'SOPORTE';
 }
 
+function esUsuarioJefe_(sesion) {
+  return String(sesion && sesion.rol || '').trim().toUpperCase() === 'JEFE';
+}
+
 function puedeGestionarSoporte_(sesion) {
   return esUsuarioAdministrador_(sesion) || esUsuarioSoporte_(sesion);
 }
@@ -4437,7 +4632,8 @@ function esUsuarioGlobal_(sesion) {
   if (
     rol === 'ADMIN' ||
     rol === 'ADMINISTRADOR' ||
-    rol === 'INTERVENTORIA'
+    rol === 'INTERVENTORIA' ||
+    rol === 'JEFE'
   ) {
     return true;
   }

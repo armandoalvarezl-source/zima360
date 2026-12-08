@@ -156,7 +156,7 @@
       .print-logo{display:grid;place-items:start;border:0;height:auto;padding-top:1mm}
       .print-logo img{width:34mm;height:20mm;object-fit:contain}
       .print-title{text-align:center;padding:2mm 5mm 0;color:#000}
-      .print-title::before{content:"Autopista Conexion Norte";display:block;font-size:12px;font-weight:700;margin-bottom:3mm;text-transform:uppercase}
+      .print-title::before{content:attr(data-concession);display:block;font-size:12px;font-weight:700;margin-bottom:3mm;text-transform:uppercase}
       .print-title strong{display:block;font-size:12px;font-family:Arial,Helvetica,sans-serif;font-weight:700;text-transform:uppercase}
       .print-title span{display:block;font-size:10px;margin-top:2mm;text-transform:uppercase;letter-spacing:0;font-weight:700}
       .print-code{height:auto;border:0;display:block;text-align:right;font-size:8px;font-weight:700;padding-top:1mm;line-height:1.45}
@@ -214,12 +214,24 @@
   </style>
 <link rel="stylesheet" href="zima-brand.css">
   <link rel="stylesheet" href="zima-seasonal.css">
+<style>
+  body.rio-magdalena-theme{--gold:#76b82a;--green:#4f921e;--bg:#f4f8f1;--line:#dce9d5}
+  body.rio-magdalena-theme .sidebar{background-color:#103b2b!important;background-image:linear-gradient(150deg,#103b2b 0%,#0d3045 58%,#17452f 100%)!important;background-size:100% 100%!important}
+  body.rio-magdalena-theme .brand-block{justify-content:center!important;gap:0!important;padding-left:0!important;padding-right:0!important}
+  body.rio-magdalena-theme .brand-logo{width:244px!important;height:81px!important;flex:0 0 244px!important;overflow:visible!important;background:transparent!important;border-radius:0!important}
+  body.rio-magdalena-theme .brand-logo img{width:240px!important;height:79px!important;max-width:none!important;object-fit:contain!important}
+  body.rio-magdalena-theme .brand-copy{display:none!important}
+  body.rio-magdalena-theme .nav-item.active{background:linear-gradient(100deg,#76b82a,#4e931e)!important;border-left-color:#00b6df!important;color:#fff!important}
+  body.rio-magdalena-theme .nav-item.active .nav-icon{color:#fff!important}
+  body.rio-magdalena-theme .btn-primary,body.rio-magdalena-theme .btn.primary,body.rio-magdalena-theme .btn.gold,body.rio-magdalena-theme .btn-dark{background:#76b82a!important;border-color:#76b82a!important;color:#fff!important}
+  @media(max-width:1000px){body.rio-magdalena-theme .brand-logo{width:72px!important;height:26px!important;flex:0 0 72px!important}body.rio-magdalena-theme .brand-logo img{width:68px!important;height:24px!important}}
+</style>
 </head>
 <body class="reports-page">
   <div class="app">
     <aside class="sidebar">
       <div class="brand-block">
-        <div class="brand-logo"><img src="logo-zima.png" alt="ZIMA"></div>
+        <div class="brand-logo"><img id="reportsConcessionLogo" src="logo-zima.png" alt="ZIMA"></div>
         <div class="brand-copy"><strong>ZIMA 360</strong><span>GESTION DE PLANILLAS</span></div>
       </div>
       <div class="branch-card">
@@ -232,10 +244,11 @@
         <a class="nav-item" href="planilla.html"><span class="nav-icon"><i data-lucide="file-plus-2"></i></span><span>Nueva planilla</span></a>
         <a class="nav-item" href="historial.html"><span class="nav-icon"><i data-lucide="history"></i></span><span>Historial</span></a>
         <a class="nav-item active" href="informes.html"><span class="nav-icon"><i data-lucide="bar-chart-3"></i></span><span>Informes</span></a>
+        <a class="nav-item" href="transbank.html"><span class="nav-icon"><i data-lucide="scale"></i></span><span>Control TransBank</span></a>
         <a class="nav-item" href="soporte.html"><span class="nav-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13v-2a8 8 0 0 1 16 0v2M4 12H3v6h4v-6H4Zm16 0h1v6h-4v-6h3Zm0 6v1a2 2 0 0 1-2 2h-4M10 21h4"/></svg></span><span>ZimaTicket</span></a>
         <a class="nav-item admin-only" href="granadmin.html" style="display:none"><span class="nav-icon"><i data-lucide="shield"></i></span><span>Gran admin</span></a>
       </nav>
-      <div class="sidebar-bottom"><div class="menu-edition"><span class="menu-country"><span class="menu-colombia-flag" role="img" aria-label="Bandera de Colombia"></span>Hecho en Colombia</span><span class="menu-version">v2.0.0</span></div></div>
+      <div class="sidebar-bottom"><div class="menu-edition"><span class="menu-country"><span class="menu-colombia-flag" role="img" aria-label="Bandera de Colombia"></span>Hecho en Colombia</span><span class="menu-version">v3.0.0</span></div></div>
     </aside>
 
     <main class="main">
@@ -268,8 +281,8 @@
 
         <section class="print-cover" aria-hidden="true">
           <div class="print-head">
-            <div class="print-logo"><img src="logo-zima.png" alt="ZIMA"></div>
-            <div class="print-title">
+            <div class="print-logo"><img id="reportsPrintLogo" src="logo-zima.png" alt="ZIMA"></div>
+            <div class="print-title" id="reportsPrintTitle" data-concession="Autopista Conexión Norte">
               <strong>INFORME MENSUAL DE RECAUDO</strong>
               <span>Montos recaudados y valores declarados por planilla</span>
             </div>
@@ -380,7 +393,7 @@
 
   <script src="zima-ui.js"></script>
   <script>
-    const API_URL='https://script.google.com/macros/s/AKfycbxtUVnS29d-Oo976b6poyXAIxahCLK5tIgXkKBfa_g_zrEP_dCYWVac8XCy22w3_1xsJQ/exec';
+    const API_URL='https://script.google.com/macros/s/AKfycbwh-qYZ-S5j8NkWAw0Vv8AbBejyRqcbGwsBZqlpcNqnTVIAYUctODytezRAE7dXXMB3GQ/exec';
     try{localStorage.setItem('ZIMA_API_URL',API_URL);}catch(e){}
     const $=id=>document.getElementById(id);
     let allRows=[];
@@ -521,12 +534,25 @@
       });
     }
 
+    function actualizarMarcaInformes(){
+      const marca=document.querySelector('.brand-block');
+      const logo=document.getElementById('reportsConcessionLogo');
+      const esRioMagdalena=String(SESSION.peaje||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().includes('santa isabel');
+      document.body.classList.toggle('rio-magdalena-theme',esRioMagdalena);
+      const titulo=document.getElementById('reportsPrintTitle');
+      if(titulo)titulo.dataset.concession=esRioMagdalena?'Autopista Río Magdalena':'Autopista Conexión Norte';
+      [logo,document.getElementById('reportsPrintLogo')].forEach(img=>{if(img){img.src=esRioMagdalena?'img/logo-autopista-rio-magdalena.svg':'logo-zima.png';img.alt=esRioMagdalena?'Autopista Río Magdalena':'ZIMA';}});
+      if(marca)marca.classList.toggle('rio-magdalena',esRioMagdalena);
+    }
+
     function setupSession(){
+      actualizarMarcaInformes();
       $('headerUser').textContent=textoLimpio(SESSION.name);
       $('headerPeaje').textContent=textoLimpio(SESSION.peaje);
       $('sidebarPeaje').textContent=textoLimpio(SESSION.peaje);
       $('printUsuario').textContent=textoLimpio(SESSION.name);
       pintarAvatar($('avatar'),SESSION.foto,SESSION.name||SESSION.user);
+      if(SESSION.role==='JEFE')document.querySelectorAll('a[href="planilla.html"],a[href="soporte.html"]').forEach(el=>el.hidden=true);
       const peaje=String(SESSION.peaje||'').trim().toUpperCase();
       const peajeGlobal=!peaje||peaje==='TODOS'||peaje==='ADMINISTRACION CENTRAL'||peaje==='ADMINISTRACI\u00d3N CENTRAL';
       document.querySelectorAll('.admin-only').forEach(el=>{el.style.display=(['ADMIN','ADMINISTRADOR'].includes(SESSION.role)&&peajeGlobal)?'flex':'none';});

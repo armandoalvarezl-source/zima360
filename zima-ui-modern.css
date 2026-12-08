@@ -590,8 +590,8 @@ body:not(:has(.login-wrapper)) .brand-logo-pair {
 body:not(:has(.login-wrapper)) .brand-symbol,
 body:not(:has(.login-wrapper)) .brand-ani,
 body:not(:has(.login-wrapper)) .logo {
-  background: #fff !important;
-  border-radius: 6px !important;
+  background: transparent !important;
+  border-radius: 0 !important;
   box-shadow: none !important;
 }
 
