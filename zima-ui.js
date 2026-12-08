@@ -885,43 +885,6 @@
     connect();
   }
 
-  function installFloatingClock() {
-    if (window.self !== window.top || document.getElementById('zimaFloatingClock')) return;
-    const style = document.createElement('style');
-    style.textContent = [
-      '#zimaFloatingClock{position:fixed;right:24px;bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:1040;display:flex;align-items:center;gap:10px;box-sizing:border-box;padding:10px 14px;border:1px solid #d6e2e5;border-radius:14px;background:rgba(255,255,255,.96);color:#104149;box-shadow:0 5px 22px #103e371a;font-family:"Segoe UI",Arial,sans-serif;pointer-events:none}',
-      '#zimaFloatingClock.has-support{right:90px}',
-      '#zimaFloatingClock svg{width:22px;height:22px;flex-shrink:0;color:#b28a24}',
-      '#zimaFloatingClock time{display:block;font-size:19px;font-weight:700;line-height:1.15;letter-spacing:.6px;font-variant-numeric:tabular-nums}',
-      '#zimaFloatingClock small{display:block;font-size:10px;line-height:1.4;margin-top:3px;color:#65777a}',
-      '@media(max-width:700px){#zimaFloatingClock{right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:8px 10px;gap:7px}#zimaFloatingClock.has-support{right:76px;bottom:calc(86px + env(safe-area-inset-bottom,0px))}#zimaFloatingClock time{font-size:17px}#zimaFloatingClock svg{width:18px;height:18px}}',
-      '@media print{#zimaFloatingClock{display:none!important}}'
-    ].join('');
-    document.head.appendChild(style);
-    const clock = document.createElement('aside');
-    clock.id = 'zimaFloatingClock';
-    clock.className = 'no-print' + (document.getElementById('zimaSupportLauncher') ? ' has-support' : '');
-    clock.setAttribute('aria-label', 'Hora de Colombia');
-    clock.setAttribute('aria-live', 'off');
-    clock.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><time></time><small></small></div>';
-    document.body.appendChild(clock);
-    const time = clock.querySelector('time');
-    const date = clock.querySelector('small');
-    const timeFormat = new Intl.DateTimeFormat('es-CO', {timeZone:'America/Bogota',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
-    const dateFormat = new Intl.DateTimeFormat('es-CO', {timeZone:'America/Bogota',day:'numeric',month:'short'});
-    function updateClock() {
-      if (document.hidden) return;
-      const now = new Date();
-      time.textContent = timeFormat.format(now);
-      time.dateTime = now.toISOString();
-      date.textContent = 'Colombia · ' + dateFormat.format(now);
-      clock.title = 'Hora de Colombia · America/Bogota (UTC−5)';
-    }
-    updateClock();
-    setInterval(updateClock, 1000);
-    document.addEventListener('visibilitychange', updateClock);
-  }
-
   function installResponsiveNavigation() {
     const sidebar = document.querySelector('.sidebar');
     const header = document.querySelector('.topbar-left,.topbar,.top,.toolbar');
@@ -1007,7 +970,6 @@
       installDesktopNotifications();
       installResponsiveNavigation();
       installSupportLauncher();
-      installFloatingClock();
       repairVisibleText();
       watchTextRepairs();
     });
@@ -1017,7 +979,6 @@
     installDesktopNotifications();
     installResponsiveNavigation();
     installSupportLauncher();
-    installFloatingClock();
     repairVisibleText();
     watchTextRepairs();
   }
