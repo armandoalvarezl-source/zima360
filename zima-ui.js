@@ -625,7 +625,7 @@
   function installAdminTicketNotifications(launcher, openSupport) {
     const session = getSupportSession();
     if (!session.token || !/^(ADMIN|ADMINISTRADOR|SOPORTE)$/.test(String(session.rol).trim().toUpperCase()) || /\/login(?:-soporte)?\.html$/i.test(location.pathname)) return;
-    const endpoint = 'https://script.google.com/macros/s/AKfycbwh-qYZ-S5j8NkWAw0Vv8AbBejyRqcbGwsBZqlpcNqnTVIAYUctODytezRAE7dXXMB3GQ/exec';
+    const endpoint = 'https://script.google.com/macros/s/AKfycbzPa0IjMfYyHUJRYUb4zp0D2UuPUIAdz-TMEkmk9vl-6X_XJlN4wA-EVWJJirTNMonmUQ/exec';
     const key = 'ZIMA_ADMIN_TICKETS_REVIEWED:' + String(session.usuario).trim().toLowerCase();
     let seen = new Set();
     try {
@@ -946,7 +946,7 @@
   }
 
   window.ZimaUI = {
-    apiUrl: 'https://script.google.com/macros/s/AKfycbwh-qYZ-S5j8NkWAw0Vv8AbBejyRqcbGwsBZqlpcNqnTVIAYUctODytezRAE7dXXMB3GQ/exec',
+    apiUrl: 'https://script.google.com/macros/s/AKfycbzPa0IjMfYyHUJRYUb4zp0D2UuPUIAdz-TMEkmk9vl-6X_XJlN4wA-EVWJJirTNMonmUQ/exec',
     busy: busy,
     clearSession: clearSession,
     closeModal: closeModal,

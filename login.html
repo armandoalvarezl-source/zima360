@@ -404,7 +404,7 @@
       max-height: 43vh;
       object-fit: contain;
       margin: 0 auto 18px;
-      filter: drop-shadow(0 12px 22px rgba(0,10,35,.34));
+      mix-blend-mode: multiply;
     }
     .login-loading-progress {
       width: min(600px, 100%);
@@ -550,10 +550,29 @@
       <div class="logo-container">
         <img
           src="img/logo-navidad.png"
-          alt="ZIMA 360 con logo navideÃ±o"
+          alt="ZIMA 360 con logo navideño"
           class="logo"
           onerror="this.style.display='none';"
         >
+        <!-- CAMBIO SANTA ISABEL: este bloque elige el logo antes de mostrar el formulario. -->
+        <script>
+          (function () {
+            const params = new URLSearchParams(window.location.search);
+            const peaje = String(
+              params.get('peaje') ||
+              localStorage.getItem('ZIMA360_PEAJE') ||
+              localStorage.getItem('ZIMA_PEAJE') ||
+              ''
+            ).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+            window.__zimaLoginSantaIsabel = peaje.includes('santa isabel');
+            if (!peaje.includes('santa isabel')) return;
+            const logo = document.querySelector('.logo-container .logo');
+            if (logo) {
+              logo.src = 'img/logo-autopista-rio-magdalena.svg';
+              logo.alt = 'Autopista Río Magdalena';
+            }
+          })();
+        </script>
       </div>
 
       <div class="system-title">
@@ -631,7 +650,7 @@
           <span class="notice-symbol"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i></span>
           <span><strong>Acceso pendiente de actualizaci&oacute;n</strong>Tu contrase&ntilde;a requiere renovaci&oacute;n. C&aacute;mbiala ahora para ingresar; hasta completar este paso no podr&aacute;s abrir el sistema.</span>
         </div>
-        <h2 class="password-change-title">Crea una nueva contraseÃ±a</h2>
+        <h2 class="password-change-title">Crea una nueva contraseña</h2>
         <p class="password-change-intro">
           Su contrase&ntilde;a cumpli&oacute; tres meses de vigencia o no tiene fecha registrada.
           Guarde una nueva para continuar. Debe tener al menos 6 caracteres y ser diferente de la actual.
@@ -687,10 +706,20 @@
   <div class="login-success-modal" id="loginSuccessModal" aria-hidden="true">
     <div class="login-success-box" role="status" aria-live="polite" aria-atomic="true">
       <div class="login-loading-content" aria-hidden="true">
-        <img class="login-loading-logo" src="img/logo-autopista-rio-magdalena.svg" alt="Autopista Río Magdalena">
+        <img class="login-loading-logo" src="img/logo-ani-transparente.png" alt="ANI">
+        <!-- CAMBIO SANTA ISABEL: evita que la pantalla de carga conserve el logo ANI. -->
+        <script>
+          if (window.__zimaLoginSantaIsabel) {
+            const logoCarga = document.querySelector('.login-loading-logo');
+            if (logoCarga) {
+              logoCarga.src = 'img/logo-autopista-rio-magdalena.svg';
+              logoCarga.alt = 'Autopista Río Magdalena';
+            }
+          }
+        </script>
         <div class="login-loading-progress"><span></span></div>
         <div class="login-loading-status"><span class="login-loading-spinner"></span><span>Cargando sistema...</span></div>
-        <p class="login-loading-greeting">Â¡Feliz Navidad!</p>
+        <p class="login-loading-greeting">¡Feliz Navidad!</p>
       </div>
       <span class="login-loading-sr-only"><span id="loginLoadingTitle">Estamos preparando tu ingreso</span>. <span id="loginSuccessText">Verificando tus datos. Un momento, por favor.</span></span>
     </div>
@@ -707,11 +736,11 @@
 <script>
 
 /* ============================================================
-   CONFIGURACIÃ“N DEL BACKEND
+   CONFIGURACIÓN DEL BACKEND
    ============================================================ */
 
 const API_URL =
-  "https://script.google.com/macros/s/AKfycbwh-qYZ-S5j8NkWAw0Vv8AbBejyRqcbGwsBZqlpcNqnTVIAYUctODytezRAE7dXXMB3GQ/exec";
+  "https://script.google.com/macros/s/AKfycbzPa0IjMfYyHUJRYUb4zp0D2UuPUIAdz-TMEkmk9vl-6X_XJlN4wA-EVWJJirTNMonmUQ/exec";
 
 try {
   localStorage.setItem("ZIMA_API_URL", API_URL);
@@ -740,7 +769,8 @@ function mostrarCarga(boton, formulario, activo, mensaje) {
   formulario.setAttribute('aria-busy', String(activo));
   document.getElementById('requestFeedback').hidden = !activo || formulario === loginForm;
   if (formulario === loginForm) {
-    const abierto = activo || loginButtonText.textContent === 'ACCESO CORRECTO';
+    // Si aún no sabemos el peaje, espera la respuesta para abrir la pantalla con el logo correcto.
+    const abierto = (activo && window.__zimaLoginSantaIsabel === true) || loginButtonText.textContent === 'ACCESO CORRECTO';
     loginSuccessModal.classList[abierto ? 'add' : 'remove']('open');
     loginSuccessModal.setAttribute('aria-hidden', String(!abierto));
     if (activo) {
@@ -767,23 +797,23 @@ passwordChangeForm.addEventListener('submit', async function (event) {
   if (savePasswordButton.disabled) return;
   limpiarMensaje();
   if (newPassword.value.trim().length < 6) {
-    mostrarMensaje('La nueva contraseÃ±a debe tener al menos 6 caracteres.', 'error');
+    mostrarMensaje('La nueva contraseña debe tener al menos 6 caracteres.', 'error');
     newPassword.focus();
     return;
   }
   if (newPassword.value !== confirmPassword.value) {
-    mostrarMensaje('Las contraseÃ±as no coinciden.', 'error');
+    mostrarMensaje('Las contraseñas no coinciden.', 'error');
     confirmPassword.focus();
     return;
   }
   if (newPassword.value === passwordActual.value) {
-    mostrarMensaje('La nueva contraseÃ±a debe ser diferente de la actual.', 'error');
+    mostrarMensaje('La nueva contraseña debe ser diferente de la actual.', 'error');
     newPassword.focus();
     return;
   }
   savePasswordButton.disabled = true;
   savePasswordText.textContent = 'GUARDANDO...';
-  mostrarCarga(savePasswordButton, passwordChangeForm, true, 'Guardando su nueva contraseÃ±a. Espere un momentoâ€¦');
+  mostrarCarga(savePasswordButton, passwordChangeForm, true, 'Guardando su nueva contraseña. Espere un momento…');
   try {
     const respuesta = await fetch(API_URL, {
       method: 'POST',
@@ -801,20 +831,20 @@ passwordChangeForm.addEventListener('submit', async function (event) {
     if (!respuesta.ok) throw new Error('El servidor no pudo confirmar el guardado.');
     const resultado = await respuesta.json();
     if (!resultado || resultado.ok !== true) {
-      mostrarMensaje((resultado && (resultado.error || resultado.mensaje)) || 'No se pudo guardar la contraseÃ±a.', 'error');
+      mostrarMensaje((resultado && (resultado.error || resultado.mensaje)) || 'No se pudo guardar la contraseña.', 'error');
       return;
     }
     passwordChangeForm.reset();
     passwordChangeForm.hidden = true;
     loginForm.hidden = false;
     passwordInput.value = '';
-    mostrarMensaje('ContraseÃ±a guardada correctamente. Ingrese con su nueva contraseÃ±a.', 'success');
+    mostrarMensaje('Contraseña guardada correctamente. Ingrese con su nueva contraseña.', 'success');
     passwordInput.focus();
   } catch (error) {
-    mostrarMensaje('No se pudo confirmar el guardado. Verifique su conexiÃ³n; si ya se guardÃ³, vuelva e ingrese con la nueva contraseÃ±a.', 'error');
+    mostrarMensaje('No se pudo confirmar el guardado. Verifique su conexión; si ya se guardó, vuelva e ingrese con la nueva contraseña.', 'error');
   } finally {
     savePasswordButton.disabled = false;
-    savePasswordText.textContent = 'GUARDAR NUEVA CONTRASEÃ‘A';
+    savePasswordText.textContent = 'GUARDAR NUEVA CONTRASEÑA';
     mostrarCarga(savePasswordButton, passwordChangeForm, false);
   }
 });
@@ -851,7 +881,7 @@ let anuncioCallback =
 
 
 /* ============================================================
-   MOSTRAR / OCULTAR CONTRASEÃ‘A
+   MOSTRAR / OCULTAR CONTRASEÑA
    ============================================================ */
 
 togglePassword.addEventListener("click", function () {
@@ -860,16 +890,16 @@ togglePassword.addEventListener("click", function () {
 
     passwordInput.type = "text";
     togglePassword.innerHTML = '<i class="bi bi-eye-slash" aria-hidden="true"></i>';
-    togglePassword.setAttribute('aria-label', 'Ocultar contraseÃ±a');
-    togglePassword.setAttribute('title', 'Ocultar contraseÃ±a');
+    togglePassword.setAttribute('aria-label', 'Ocultar contraseña');
+    togglePassword.setAttribute('title', 'Ocultar contraseña');
     togglePassword.setAttribute('aria-pressed', 'true');
 
   } else {
 
     passwordInput.type = "password";
     togglePassword.innerHTML = '<i class="bi bi-eye" aria-hidden="true"></i>';
-    togglePassword.setAttribute('aria-label', 'Mostrar contraseÃ±a');
-    togglePassword.setAttribute('title', 'Mostrar contraseÃ±a');
+    togglePassword.setAttribute('aria-label', 'Mostrar contraseña');
+    togglePassword.setAttribute('title', 'Mostrar contraseña');
     togglePassword.setAttribute('aria-pressed', 'false');
 
   }
@@ -904,6 +934,21 @@ function limpiarMensaje() {
 
 
 function mostrarAccesoCorrecto(datos) {
+  // CAMBIO SANTA ISABEL: el peaje confirmado por el servidor manda sobre el valor guardado.
+  const loginLogo=document.querySelector('.login-loading-logo');
+  const peajeLogin=String(datos.peaje||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const logoAniFraguaZaragoza=/fragua|zaragoza/.test(peajeLogin);
+  const esRioMagdalena=peajeLogin.includes('santa isabel') || window.__zimaLoginSantaIsabel === true;
+  const logoPrincipal=document.querySelector('.logo-container .logo');
+  if(logoPrincipal && esRioMagdalena){
+    logoPrincipal.src='img/logo-autopista-rio-magdalena.svg';
+    logoPrincipal.alt='Autopista Río Magdalena';
+  }
+  if(loginLogo){
+    loginLogo.src=esRioMagdalena?'img/logo-autopista-rio-magdalena.svg':logoAniFraguaZaragoza?'img/logo-ani-transparente.png':'img/logo-ani.png';
+    loginLogo.alt=esRioMagdalena?'Autopista Río Magdalena':'ANI';
+    loginLogo.style.visibility='visible';
+  }
 
   const nombre =
     datos.nombre ||
@@ -1021,7 +1066,7 @@ document.addEventListener(
 
 
 /* ============================================================
-   GUARDAR SESIÃ“N
+   GUARDAR SESIÓN
    ============================================================ */
 
 function guardarSesion(datos) {
@@ -1281,7 +1326,7 @@ loginForm.addEventListener(
 
     loginButtonText.textContent =
       "VALIDANDO...";
-    mostrarCarga(loginButton, loginForm, true, 'Verificando sus credenciales. Espere un momentoâ€¦');
+    mostrarCarga(loginButton, loginForm, true, 'Verificando sus credenciales. Espere un momento…');
 
 
     try {
@@ -1338,7 +1383,7 @@ loginForm.addEventListener(
         );
 
         throw new Error(
-          "El servidor no devolviÃ³ una respuesta vÃ¡lida."
+          "El servidor no devolvió una respuesta válida."
         );
 
       }
@@ -1394,14 +1439,14 @@ loginForm.addEventListener(
     } catch (error) {
 
       console.error(
-        "Error de conexiÃ³n:",
+        "Error de conexión:",
         error
       );
 
 
       mostrarMensaje(
         "No fue posible conectar con ZIMA 360. " +
-        "Verifique que este login estÃ© siendo abierto desde el sistema.",
+        "Verifique que este login esté siendo abierto desde el sistema.",
         "error"
       );
 
@@ -1440,7 +1485,7 @@ window.addEventListener(
 
 
 /* ============================================================
-   SI YA EXISTE SESIÃ“N
+   SI YA EXISTE SESIÓN
    ============================================================ */
 
 (function comprobarSesion() {
@@ -1454,7 +1499,7 @@ window.addEventListener(
 
     if (usuario) {
 
-      // No redirigimos automÃ¡ticamente
+      // No redirigimos automáticamente
       // para evitar bloquear el login.
 
     }

@@ -1,4 +1,4 @@
-const ZIMA = {
+﻿const ZIMA = {
   VERSION: '3.0.0',
 
   SPREADSHEET_PROPERTY: 'ZIMA_SPREADSHEET_ID',
@@ -39,7 +39,9 @@ const ZIMA = {
     'usuario',
     'createdAt',
     'updatedAt',
-    'tipoPlanilla'
+    'tipoPlanilla',
+    'sobrante',
+    'faltante'
   ],
 
   USUARIOS_HEADERS: [
@@ -303,6 +305,16 @@ function prepararHojaPlanillas_(ss) {
     }
   }
 
+  // Añade las columnas nuevas al final sin desplazar los datos históricos.
+  const headersActuales=sh.getRange(1,1,1,Math.max(sh.getLastColumn(),1)).getValues()[0].map(function(header){return String(header||'').trim();});
+  ['sobrante','faltante'].forEach(function(header){
+    if(headersActuales.indexOf(header)===-1){
+      const columna=sh.getLastColumn()+1;
+      sh.getRange(1,columna).setValue(header).setFontWeight('bold');
+      headersActuales.push(header);
+    }
+  });
+
   sh.setFrozenRows(1);
 
   sh
@@ -322,6 +334,9 @@ function prepararHojaPlanillas_(ss) {
 
   const billetesCol =
     ZIMA.HEADERS.indexOf('billetes') + 1;
+
+  const sobranteCol = ZIMA.HEADERS.indexOf('sobrante') + 1;
+  const faltanteCol = ZIMA.HEADERS.indexOf('faltante') + 1;
 
   const fechaCol =
     ZIMA.HEADERS.indexOf('fecha') + 1;
@@ -373,6 +388,10 @@ function prepararHojaPlanillas_(ss) {
         '$ #,##0'
       );
   }
+
+  [sobranteCol,faltanteCol].forEach(function(columna){
+    if(columna>0)sh.getRange(2,columna,Math.max(sh.getMaxRows()-1,1)).setNumberFormat('$ #,##0');
+  });
 
   if (fechaCol > 0) {
 
@@ -2507,6 +2526,10 @@ function doGet(e) {
       params.callback ||
       '';
 
+    if (action === 'validarplanilla') {
+      return validarPlanillaPublica_(params.id || '');
+    }
+
     if (['usuarios','auditoria','crearusuario','actualizarusuario','cambiarcontrasenausuario','cambiarestadousuario'].indexOf(action) >= 0) {
       return jsonOutput_(accionAccesos_(action, params), callback);
     }
@@ -2565,6 +2588,7 @@ function doGet(e) {
       action === 'delete' ||
       action === 'permanentdelete' ||
       action === 'savetransbank' ||
+      action === 'anulartransbank' ||
       action === 'certificartransbank'
     ) {
 
@@ -2726,6 +2750,38 @@ function doGet(e) {
   }
 }
 
+
+/* ============================================================
+   VALIDACIÓN PÚBLICA DE AUTENTICIDAD POR QR
+   ============================================================ */
+function validarPlanillaPublica_(id) {
+  id = String(id || '').trim();
+  let row = null;
+  if (id) {
+    const sheet = getPlanillasSheet_();
+    const found = findRowById_(sheet, id);
+    if (found) row = rowToObject_(sheet, found.rowNumber);
+  }
+  const estado = row ? normalizarEstadoPlanilla_(row.estado) : '';
+  const valida = Boolean(row) && estado !== 'ANULADA';
+  const titulo = valida ? 'Planilla verificada' : 'Planilla no válida';
+  const estadoTexto = !row ? 'No se encontró este registro en ZIMA 360.' :
+    estado === 'ANULADA' ? 'El registro existe, pero fue anulado.' :
+    'El registro coincide con la información guardada en ZIMA 360.';
+  const detalle = row ?
+    '<dl><dt>Código</dt><dd>' + htmlEscape_(row.codigo || row.id) + '</dd>' +
+    '<dt>Peaje</dt><dd>' + htmlEscape_(row.peaje || '') + '</dd>' +
+    '<dt>Fecha</dt><dd>' + htmlEscape_(normalizeDateString_(row.fecha)) + '</dd>' +
+    '<dt>Estado</dt><dd>' + htmlEscape_(estado) + '</dd></dl>' : '';
+  const html = '<!doctype html><html lang="es"><head><meta charset="utf-8">' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">' +
+    '<title>' + titulo + ' · ZIMA 360</title><style>' +
+    'body{margin:0;background:#f2f5f8;font:16px Arial,sans-serif;color:#173354;display:grid;min-height:100vh;place-items:center}' +
+    'main{box-sizing:border-box;width:min(560px,calc(100% - 32px));padding:32px;border-radius:18px;background:#fff;box-shadow:0 12px 40px #10233b20;border-top:7px solid ' + (valida ? '#198754' : '#bd3434') + '}' +
+    'h1{font-size:25px;margin:0 0 10px}p{line-height:1.55;color:#52677e}dl{display:grid;grid-template-columns:110px 1fr;gap:9px 16px;margin:22px 0 0}dt{font-weight:700}dd{margin:0;overflow-wrap:anywhere}.brand{font-size:12px;letter-spacing:2px;color:#718096;margin-bottom:15px}' +
+    '</style></head><body><main><div class="brand">ZIMA 360 · VERIFICACIÓN OFICIAL</div><h1>' + titulo + '</h1><p>' + estadoTexto + '</p>' + detalle + '</main></body></html>';
+  return HtmlService.createHtmlOutput(html).setTitle(titulo + ' · ZIMA 360');
+}
 
 /* ============================================================
    WEB APP POST
@@ -3023,6 +3079,9 @@ function apiPost(data) {
 
     case 'savetransbank':
       return guardarControlTransbank_(data);
+
+    case 'anulartransbank':
+      return anularControlTransbank_(data);
 
     case 'certificartransbank':
       return certificarControlTransbank_(data);
@@ -3931,8 +3990,9 @@ function guardarControlTransbank_(data) {
   if (existente && !esUsuarioGlobal_(sesion) && normalizarPeaje_(existente.PEAJE) !== normalizarPeaje_(sesion.peaje)) return {ok:false,error:'No puede corregir un registro de otro peaje.'};
   if (id && !existente) return {ok:false,error:'No se encontró el registro de TransBank.'};
   if (existente && String(existente.ESTADO).toUpperCase() === 'CERTIFICADO') return {ok:false,error:'Un registro certificado ya no se puede modificar.'};
+  if (existente && String(existente.ESTADO).toUpperCase() === 'ANULADO') return {ok:false,error:'Este seguimiento fue reversado. Registre uno nuevo para la planilla.'};
   if (existente && String(existente.CREADO_POR) !== String(sesion.usuario) && !esUsuarioAdministrador_(sesion)) return {ok:false,error:'Solo quien registró el dato puede corregirlo antes de certificarlo.'};
-  const duplicado = existentes.find(function(r) { return String(r.PLANILLA_ID) === planillaId && String(r.ID) !== id; });
+  const duplicado = existentes.find(function(r) { return String(r.PLANILLA_ID) === planillaId && String(r.ID) !== id && String(r.ESTADO || '').toUpperCase() !== 'ANULADO'; });
   if (duplicado) return {ok:false,error:'Esta planilla ya tiene un registro de TransBank. Abra ese registro para corregirlo.'};
   const now = new Date();
   const values = {
@@ -3959,6 +4019,36 @@ function guardarControlTransbank_(data) {
   else sh.appendRow(rowValues);
   registrarAuditoria_('TRANSBANK_REGISTRO', {id:values.ID,codigo:values.CODIGO_PLANILLA,usuario:sesion.usuario}, 'Valores TransBank registrados para ' + values.PEAJE + ' · sobrante ' + sobrante + ' · faltante ' + faltante);
   return {ok:true,id:values.ID,message:'Datos de TransBank guardados.'};
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function anularControlTransbank_(data) {
+  data = data || {};
+  const ctx = obtenerContextoUsuario_(data);
+  if (!ctx.ok) return ctx;
+  const sesion = ctx.sesion;
+  const rol = String(sesion.rol || '').trim().toUpperCase();
+  if (esUsuarioSoporte_(sesion) || esUsuarioJefe_(sesion) || !(rol === 'PEAJE' || esUsuarioAdministrador_(sesion))) {
+    return {ok:false,error:'Solo el personal del peaje y los administradores pueden reversar seguimientos TransBank.'};
+  }
+  const id = String(data.id || '').trim();
+  if (!id) return {ok:false,error:'Falta el seguimiento que desea reversar.'};
+  const lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    const sh = prepararHojaTransbank_(getSpreadsheet_());
+    const registro = leerRegistrosTransbank_().find(function(r) { return String(r.ID) === id; });
+    if (!registro) return {ok:false,error:'No se encontró el seguimiento TransBank.'};
+    if (!esUsuarioGlobal_(sesion) && normalizarPeaje_(registro.PEAJE) !== normalizarPeaje_(sesion.peaje)) return {ok:false,error:'No puede reversar un seguimiento de otro peaje.'};
+    if (String(registro.ESTADO || '').toUpperCase() === 'CERTIFICADO') return {ok:false,error:'Un seguimiento certificado no se puede reversar.'};
+    if (String(registro.ESTADO || '').toUpperCase() === 'ANULADO') return {ok:false,error:'Este seguimiento ya fue reversado.'};
+    if (String(registro.CREADO_POR) !== String(sesion.usuario) && !esUsuarioAdministrador_(sesion)) return {ok:false,error:'Solo quien registró el seguimiento o un administrador puede reversarlo.'};
+    const estadoCol = ZIMA.TRANSBANK_HEADERS.indexOf('ESTADO') + 1;
+    sh.getRange(registro.rowNumber, estadoCol).setValue('ANULADO');
+    registrarAuditoria_('TRANSBANK_ANULADO', {id:id,codigo:registro.CODIGO_PLANILLA,usuario:sesion.usuario}, 'Seguimiento TransBank reversado para ' + registro.PEAJE + ' · ' + String(data.motivo || '').trim());
+    return {ok:true,id:id,message:'Seguimiento reversado. La planilla queda disponible para registrar un nuevo seguimiento.'};
   } finally {
     lock.releaseLock();
   }
@@ -4784,6 +4874,9 @@ function normalizarDatos_(data) {
   result.billetes =
     0;
 
+  result.sobrante=number_(data.sobrante);
+  result.faltante=number_(data.faltante);
+
   result.fecha =
     normalizeDateString_(
       data.fecha
@@ -4892,7 +4985,9 @@ function objectToRow_(obj) {
       if (
         header === 'total' ||
         header === 'tula' ||
-        header === 'billetes'
+        header === 'billetes' ||
+        header === 'sobrante' ||
+        header === 'faltante'
       ) {
 
         return number_(
@@ -6887,14 +6982,12 @@ function getPlanillasSheet_() {
     );
   }
 
-  // Agregar el nuevo encabezado sin modificar las 25 columnas existentes.
-  const tipoCol = headerIndex_('tipoPlanilla');
-  if (sh.getMaxColumns() < tipoCol) {
-    sh.insertColumnsAfter(sh.getMaxColumns(), tipoCol - sh.getMaxColumns());
-  }
-  if (sh.getLastColumn() < tipoCol || !sh.getRange(1, tipoCol).getValue()) {
-    sh.getRange(1, tipoCol).setValue('tipoPlanilla');
-  }
+  // Agrega columnas de planilla sin desplazar los campos históricos.
+  ['tipoPlanilla','sobrante','faltante'].forEach(function(header){
+    const columna=headerIndex_(header);
+    if(sh.getMaxColumns()<columna)sh.insertColumnsAfter(sh.getMaxColumns(),columna-sh.getMaxColumns());
+    if(!String(sh.getRange(1,columna).getValue()||'').trim())sh.getRange(1,columna).setValue(header);
+  });
   return sh;
 }
 

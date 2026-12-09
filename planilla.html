@@ -412,7 +412,7 @@ textarea {
   }
 @page {
     size:letter portrait;
-    margin:6mm
+    margin:10mm
   }
 }
 
@@ -481,7 +481,28 @@ textarea {
   .doc-brand-logos.rio-magdalena .doc-brand-logo.ani img{width:110px!important;height:36px!important}
 }
 
-/* ===== ZIMA 360 Â· ediciÃ³n estable de planilla ===== */
+.planilla-auth-footer{
+  position:relative;z-index:6;margin:0 auto;
+  display:flex;flex-direction:column;align-items:center;gap:1mm;
+  width:24mm;padding:1.5mm;background:#fff;border:1px solid #17395f;border-radius:2mm;
+  box-sizing:border-box;break-inside:avoid;page-break-inside:avoid;
+}
+.planilla-auth-footer[hidden]{display:none!important}
+.planilla-auth-footer img{display:block;width:19mm;height:19mm;object-fit:contain}
+.planilla-auth-vertical{
+  font:800 5px/1.15 Arial,sans-serif;letter-spacing:.1px;
+  color:#17395f;text-align:center;max-width:21mm;
+}
+.planilla-auth-caption{font:700 5px/1.1 Arial,sans-serif;color:#17395f;text-align:center;max-width:21mm}
+@media print{
+  .planilla-auth-cell{padding:2px!important;min-height:68px!important;display:flex!important;align-items:center!important;justify-content:center!important}
+  .planilla-auth-footer{position:static!important;margin:0 auto!important;padding:1mm;width:24mm;flex:0 0 auto}
+  .planilla-auth-footer img{width:15mm;height:15mm}
+  .planilla>.row{break-inside:avoid;page-break-inside:avoid}
+  .planilla>.row .sig{min-height:68px!important}
+}
+
+/* ===== ZIMA 360 · edición estable de planilla ===== */
 .money-input{
   text-align:right;
   font-variant-numeric:tabular-nums;
@@ -542,7 +563,7 @@ textarea {
   .content{padding:0!important;max-width:none!important}
   .planilla{
     display:flex!important;flex-direction:column!important;
-    width:203mm!important;max-width:203mm!important;min-height:263mm!important;
+    width:195mm!important;max-width:195mm!important;min-height:259mm!important;
     box-sizing:border-box!important;margin:0 auto!important;border:1px solid #26374a!important;
     box-shadow:none!important;font-size:12px!important;
   }
@@ -558,12 +579,12 @@ textarea {
   #doc .sig{min-height:82px!important}
   #doc .money{font-size:18px!important}
   #doc .amount-words input{font-size:12px!important}
-  @page{size:letter portrait;margin:6mm}
+  @page{size:letter portrait;margin:10mm}
 }
 
 
 
-/* ===== ZIMA 360 Â· MENÃš CON EL MISMO LENGUAJE VISUAL DEL DASHBOARD ===== */
+/* ===== ZIMA 360 · MENÚ CON EL MISMO LENGUAJE VISUAL DEL DASHBOARD ===== */
 .sidebar{
   width:264px;
   background:linear-gradient(180deg,#101827 0%,#0f1724 100%);
@@ -664,7 +685,7 @@ textarea {
 }
 
 
-/* ===== LOGOS DEL MENÃš Â· ZIMA + ANI ===== */
+/* ===== LOGOS DEL MENÚ · ZIMA + ANI ===== */
 .sidebar-brand-logos{
   display:flex;
   align-items:center;
@@ -698,7 +719,7 @@ textarea {
 </style>
  
 <style id="dashboard-sidebar-style">
-/* ===== SIDEBAR EXACTO DEL DASHBOARD Â· PLANILLA ===== */
+/* ===== SIDEBAR EXACTO DEL DASHBOARD · PLANILLA ===== */
 :root{
   --sidebar-w:308px;
   --yellow:#f7c600;
@@ -962,17 +983,19 @@ body.planilla-page .print-preview-backdrop{
   body.rio-magdalena-theme .planilla-progress-spinner{border-top-color:#76b82a!important}
 </style>
   <script src="maintenance-redirect.js"></script>
-</head>
+<style id="zima-menu-logo-fix">
+body:not(:has(.login-wrapper)) .sidebar .brand-logo-pair{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:0!important;width:auto!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+body:not(:has(.login-wrapper)) .sidebar .brand-symbol,body.rio-magdalena-theme .sidebar .brand-symbol{display:grid!important;place-items:center!important;width:52px!important;min-width:52px!important;height:52px!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important;overflow:visible!important}
+body:not(:has(.login-wrapper)) .sidebar .brand-symbol img{display:block!important;width:48px!important;height:48px!important;max-width:none!important;object-fit:contain!important;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:0!important}
+body:not(:has(.login-wrapper)) .sidebar .brand-ani,body:not(:has(.login-wrapper)) .sidebar .brand-concession{display:none!important}
+</style></head>
  <body class="planilla-page">
   <div class="shell">
    <aside class="sidebar">
       <div class="brand-block">
         <div class="brand-logo-pair" aria-label="Identidad institucional">
           <div class="brand-symbol">
-            <img src="data:image/png;base64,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" alt="Logo ZIMA 360">
-          </div>
-          <div class="brand-ani">
-            <img id="moduleConcessionLogo" src="img/logo-ani.png" alt="ANI">
+            <img src="img/logo-zima-menu.png" alt="Logo ZIMA 360">
           </div>
         </div>
         <div class="brand-copy">
@@ -984,7 +1007,7 @@ body.planilla-page .print-preview-backdrop{
       <div class="branch-card">
         <div class="branch-label">OFICINA</div>
         <div class="branch-name">Administraci&oacute;n central</div>
-        <div class="branch-status"><span></span> OperaciÃ³n normal</div>
+        <div class="branch-status"><span></span> Operación normal</div>
       </div>
 
       <nav class="main-nav" aria-label="Navegaci&oacute;n principal">
@@ -1000,7 +1023,7 @@ body.planilla-page .print-preview-backdrop{
       </nav>
 
       <div class="sidebar-bottom">
-        <div class="secure-line"><span class="secure-dot"></span> ConexiÃ³n segura</div>
+        <div class="secure-line"><span class="secure-dot"></span> Conexión segura</div>
         <div class="menu-edition"><span class="menu-country"><span class="menu-colombia-flag" role="img" aria-label="Bandera de Colombia"></span>Hecho en Colombia</span><span class="menu-version">v3.0.0</span></div>
       </div>
     </aside>
@@ -1151,16 +1174,8 @@ body.planilla-page .print-preview-backdrop{
        </div>
       </div>
       <div class="row totalbox">
-       <div class="col4 cell">
-        <strong>
-         Total entregado a Transbank
-        </strong>
-       </div>
-       <div class="col3 cell">
-        <div class="money" id="totalVisual">$ 0</div>
-       </div>
-       <div class="col5 cell">
-       </div>
+       <div class="col6 cell"><strong>Total entregado a TransBank</strong></div>
+       <div class="col6 cell"><div class="money" id="totalVisual">$ 0</div></div>
       </div>
       <div class="row amount-words">
        <div class="col12 cell">
@@ -1169,7 +1184,7 @@ body.planilla-page .print-preview-backdrop{
        </div>
       </div>
       <div class="section">
-       DECLARACI&Oacute;N DE VALORES
+       DECLARACI&Oacute;N DE VALORES PARA CONCILIACI&Oacute;N
       </div>
       <div class="row">
        <div class="col4 cell">
@@ -1180,7 +1195,7 @@ body.planilla-page .print-preview-backdrop{
        </div>
        <div class="col4 cell">
         <label>
-         Valor declarado billetes
+         Valor declarado en billetes
         </label>
         <input id="billetes" class="money-input" type="text" inputmode="numeric" value="0"/>
        </div>
@@ -1195,11 +1210,19 @@ body.planilla-page .print-preview-backdrop{
         <textarea id="observaciones"></textarea>
        </div>
       </div>
+      <div class="section">AJUSTES INTERNOS (NO SE ENVIAN A TRANSBANK)</div>
+      <div class="row">
+       <div class="col6 cell"><label for="sobrante">Sobrante</label><input id="sobrante" class="money-input" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="ajusteInternoNota"/></div>
+       <div class="col6 cell"><label for="faltante">Faltante</label><input id="faltante" class="money-input" type="text" inputmode="numeric" autocomplete="off" value="0" aria-describedby="ajusteInternoNota"/></div>
+       <div class="col12 cell" id="ajusteInternoNota">El sobrante se suma y el faltante se resta para calcular el total declarado con ajustes; el total entregado a TransBank permanece igual.</div>
+      </div>
+      <div class="section">TOTAL DECLARADO CON AJUSTES</div>
+      <div class="row totalbox"><div class="col6 cell"><strong>Total entregado + sobrante − faltante</strong></div><div class="col6 cell"><div class="money" id="totalDeclaradoAjustado">$ 0</div></div></div>
       <div class="section">
        FIRMAS
       </div>
-      <div class="row">
-       <div class="col6 cell sig">
+      <div class="row planilla-signature-auth">
+       <div class="col5 cell sig">
         <div style="text-align:center;font-weight:800">
          ENTREGADO POR
         </div>
@@ -1212,7 +1235,7 @@ body.planilla-page .print-preview-backdrop{
         </label>
         <input id="entregadoFirma"/>
        </div>
-       <div class="col6 cell sig">
+       <div class="col5 cell sig">
         <div style="text-align:center;font-weight:800">
          REVISADO POR
         </div>
@@ -1225,13 +1248,20 @@ body.planilla-page .print-preview-backdrop{
         </label>
         <input id="revisadoFirma"/>
        </div>
+       <div class="col2 cell planilla-auth-cell">
+        <div class="planilla-auth-footer" id="planillaAuthFooter" aria-label="Autenticidad de la planilla" hidden>
+         <img id="planillaAuthQr" alt="QR para verificar la autenticidad de esta planilla"/>
+         <div class="planilla-auth-caption">ESCANEE PARA VALIDAR</div>
+         <div class="planilla-auth-vertical">VIGILADO Y MONITOREADO POR EL SISTEMA ZIMA 360</div>
+        </div>
+       </div>
       </div>
      </div>
     </div>
    </main>
   </div>
 
-  <!-- VISTA PREVIA DE IMPRESIÃ“N / PDF -->
+  <!-- VISTA PREVIA DE IMPRESIÓN / PDF -->
   <div class="print-preview-backdrop" id="printPreview" aria-hidden="true">
     <div class="print-preview" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
       <div class="preview-bar">
@@ -1275,7 +1305,7 @@ body.planilla-page .print-preview-backdrop{
   <dialog id="saveProgressModal" class="save-progress-modal" aria-label="Guardado de planilla" aria-busy="true"><div id="saveProgressContent" role="status" aria-live="polite"></div></dialog>
   <script src="zima-ui.js"></script>
   <script>
-   const API_URL='https://script.google.com/macros/s/AKfycbwh-qYZ-S5j8NkWAw0Vv8AbBejyRqcbGwsBZqlpcNqnTVIAYUctODytezRAE7dXXMB3GQ/exec';
+   const API_URL='https://script.google.com/macros/s/AKfycbzPa0IjMfYyHUJRYUb4zp0D2UuPUIAdz-TMEkmk9vl-6X_XJlN4wA-EVWJJirTNMonmUQ/exec';
 try{localStorage.setItem('ZIMA_API_URL',API_URL);}catch(_){}
 
 function zimaSession(){
@@ -1310,7 +1340,7 @@ function esGranAdministradorSesion(){
   const ses=zimaSessionParams();
   const rol=String(ses.rol||'').trim().toUpperCase();
   const peaje=String(ses.peaje||'').trim().toUpperCase();
-  const peajeGlobal=!peaje||peaje==='TODOS'||peaje==='ADMINISTRACION CENTRAL'||peaje==='ADMINISTRACIÃ“N CENTRAL';
+  const peajeGlobal=!peaje||peaje==='TODOS'||peaje==='ADMINISTRACION CENTRAL'||peaje==='ADMINISTRACIÓN CENTRAL';
   return (rol==='ADMIN'||rol==='ADMINISTRADOR') && peajeGlobal;
 }
 function puedeGestionarPlanillas(){
@@ -1389,7 +1419,7 @@ async function apiPost(data){
    * Los HTML se ejecutan externamente (127.0.0.1:5500).
    * No usamos fetch POST porque Apps Script redirige el Web App y
    * el navegador puede bloquearlo por CORS/404.
-   * El Code.gs actual acepta save/update/delete tambiÃ©n por GET
+   * El Code.gs actual acepta save/update/delete también por GET
    * y devuelve JSONP mediante ?callback=...
    */
   try{return await zimaFetchPost(payload);}catch(fetchError){return zimaJsonp(payload);}
@@ -1400,7 +1430,7 @@ function go(p){location.href=p}
 function textoNotificacion(r){
   if(!r||!r.notificacion)return '';
   if(r.notificacion.enviado)return ' Correo enviado a: <b>'+esc(r.notificacion.destinatarios||'')+'</b>.';
-  return ' No se enviÃ³ correo: '+esc(r.notificacion.error||'sin destinatario configurado')+'.';
+  return ' No se envió correo: '+esc(r.notificacion.error||'sin destinatario configurado')+'.';
 }
 async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.error||'No se pudieron consultar las planillas');return r.rows||[]}
   </script>
@@ -1408,6 +1438,7 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
   const queryParams=new URLSearchParams(location.search);
   let id=queryParams.get('id');
   let estadoActual='APROBADO';
+  const transbankId=queryParams.get('transbankId')||'';
   const openPreviewOnLoad=queryParams.get('preview')==='1';
   const embeddedPreview=queryParams.get('embed')==='1';
   const embeddedEdit=queryParams.get('edit')==='1';
@@ -1418,8 +1449,8 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
     const totalVisual=$('totalVisual');
     const letrasInput=$('letras');
     const msg=$('msg');
-    const CAMPOS_FIJOS=['peaje','razon','moneda','lugarEntrega','recibe','ciudad','lugarRecibo','concepto','letras','tula','billetes','entregadoNombre'];
-    const CAMPOS_EDITABLES=['obsValor','observaciones','entregadoFirma','revisadoNombre','revisadoFirma'];
+    const CAMPOS_FIJOS=['peaje','razon','moneda','lugarEntrega','recibe','ciudad','lugarRecibo','concepto','letras','entregadoNombre'];
+    const CAMPOS_EDITABLES=['obsValor','observaciones','entregadoFirma','revisadoNombre','revisadoFirma','sobrante','faltante'];
     const DATOS_PEAJE={
       fragua:{
         ciudad:'Fragua',
@@ -1500,14 +1531,52 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
       if($('moneda'))$('moneda').value='COP - Peso colombiano';
       if($('lugarEntrega'))$('lugarEntrega').value='CENTRO EFECTIVO';
       if($('recibe'))$('recibe').value='TransBank';
-      if($('concepto'))$('concepto').value='Valor tula';
+      if($('concepto'))$('concepto').value='Valores declarados';
       const fijo=datosFijosPorPeaje(peajeActual);
       if(fijo){
         if($('ciudad'))$('ciudad').value=fijo.ciudad;
         if($('lugarRecibo'))$('lugarRecibo').value=fijo.lugarRecibo;
         if(fijo.entregadoNombre && $('entregadoNombre'))$('entregadoNombre').value=fijo.entregadoNombre;
       }
-      if($('billetes'))$('billetes').value=formatCOP(0);
+    }
+
+    async function agregarValidacionTransbankAPlanilla(){
+      if(!transbankId)return;
+      const response=await apiGet('listtransbank');
+      if(!response.ok)throw Error(response.error||'No fue posible cargar la validación TransBank.');
+      const registro=(response.rows||[]).find(item=>String(item.id)===String(transbankId));
+      if(!registro||String(registro.planillaId)!==String(id))throw Error('El seguimiento TransBank no corresponde a esta planilla.');
+      const documento=$('doc');
+      const titulo=document.createElement('div');
+      titulo.className='section';
+      titulo.textContent='VALIDACIÓN DEL SEGUIMIENTO TRANSBANK';
+      const fila=document.createElement('div');
+      fila.className='row';
+      const estado=String(registro.estado||'PENDIENTE').toUpperCase();
+      const datos=[
+        ['Estado del seguimiento',estado==='ANULADO'?'REVERSADO':estado],
+        ['Fecha de registro',String(registro.creadoEn||'').slice(0,10)||'—'],
+        ['Sobrante reportado',formatCOP(registro.sobrante)],
+        ['Faltante reportado',formatCOP(registro.faltante)],
+        ['Ajuste neto TransBank (sobrante − faltante)',formatCOP(registro.netoTransbank)],
+        ['Validado por',registro.certificadoPorNombre||'Pendiente de validación'],
+        ['Fecha de validación',String(registro.certificadoEn||'').slice(0,10)||'—'],
+        ['Nota de validación',registro.notaCertificacion||'Sin nota']
+      ];
+      datos.forEach(([etiqueta,valor],index)=>{
+        const celda=document.createElement('div');
+        celda.className=index===datos.length-1?'col12 cell':'col6 cell';
+        celda.style.minHeight='auto';
+        const label=document.createElement('label');
+        label.textContent=etiqueta;
+        const texto=document.createElement('div');
+        texto.style.fontWeight='700';
+        texto.style.whiteSpace='pre-wrap';
+        texto.textContent=valor;
+        celda.append(label,texto);
+        fila.appendChild(celda);
+      });
+      documento.append(titulo,fila);
     }
 
     function actualizarAccionesAdmin(){
@@ -1529,10 +1598,10 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
     }
 
     /*
-     * PLANILLA NUEVA: tomar el peaje directamente de la sesiÃ³n activa.
-     * Esto evita que el formulario quede con un peaje fijo o vacÃ­o.
+     * PLANILLA NUEVA: tomar el peaje directamente de la sesión activa.
+     * Esto evita que el formulario quede con un peaje fijo o vacío.
      * Al editar una planilla existente NO se toca este valor: cargar()
-     * seguirÃ¡ tomando el peaje guardado en r.row.
+     * seguirá tomando el peaje guardado en r.row.
      */
     function inicializarPeajeSesion(){
       if(id)return;
@@ -1545,7 +1614,7 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
 
         aplicarDatosFijosPlanilla();
       }catch(_){
-        // Si no hay sesiÃ³n disponible, se mantiene el comportamiento actual.
+        // Si no hay sesión disponible, se mantiene el comportamiento actual.
       }
     }
 
@@ -1566,7 +1635,7 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
 
     // Actualiza el total visible y el valor en letras sin interferir con la escritura.
     // El campo de entrada se formatea solo al perder el foco; mientras se escribe
-    // conserva el cursor y permite introducir cualquier cantidad de dÃ­gitos.
+    // conserva el cursor y permite introducir cualquier cantidad de dígitos.
     function actualizarMarcaAgua(){
       const codigo=String($('codigo').value || '').trim();
       const peaje=String($('peaje').value || '').trim();
@@ -1581,11 +1650,36 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
       const valor=parseMoney(totalInput.value);
       totalVisual.textContent=formatCOP(valor);
       letrasInput.value=numeroALetrasPesos(valor);
-      if($('tula'))$('tula').value=formatCOP(valor);
-      if($('billetes'))$('billetes').value=formatCOP(0);
+      actualizarTotalDeclaradoAjustado();
+      configurarQrAutenticidad(document);
     }
 
-    [totalInput,$('tula'),$('billetes')].forEach(el=>{
+    function actualizarTotalDeclaradoAjustado(){
+      const valor=parseMoney(totalInput.value)+parseMoney($('sobrante')?.value)-parseMoney($('faltante')?.value);
+      const salida=$('totalDeclaradoAjustado');
+      if(salida)salida.textContent=formatCOP(valor);
+    }
+
+    function configurarQrAutenticidad(contenedor){
+      const footer=contenedor.querySelector('#planillaAuthFooter');
+      const qr=contenedor.querySelector('#planillaAuthQr');
+      if(!footer||!qr)return;
+      if(!id){footer.hidden=true;return;}
+      footer.hidden=false;
+      if(qr.dataset.planillaId===String(id))return;
+      const verificacion=new URL(API_URL);
+      verificacion.searchParams.set('action','validarplanilla');
+      verificacion.searchParams.set('id',id);
+      const generador=new URL('https://quickchart.io/qr');
+      generador.searchParams.set('size','320');
+      generador.searchParams.set('margin','3');
+      generador.searchParams.set('text',verificacion.toString());
+      qr.setAttribute('referrerpolicy','no-referrer');
+      qr.src=generador.toString();
+      qr.dataset.planillaId=String(id);
+    }
+
+    [totalInput,$('tula'),$('billetes'),$('sobrante'),$('faltante')].forEach(el=>{
       if(!el)return;
 
       el.addEventListener('focus',()=>{
@@ -1598,7 +1692,7 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
 
       el.addEventListener('input',()=>{
         // NO formatear el input mientras el usuario escribe.
-        // Solo quitamos caracteres que no sean nÃºmeros.
+        // Solo quitamos caracteres que no sean números.
         const clean=String(el.value||'').replace(/\D/g,'');
         if(el.value!==clean) el.value=clean;
 
@@ -1606,9 +1700,8 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
         if(el===totalInput){
           totalVisual.textContent=formatCOP(v);
           letrasInput.value=numeroALetrasPesos(v);
-          if($('tula'))$('tula').value=formatCOP(v);
-          if($('billetes'))$('billetes').value=formatCOP(0);
         }
+        actualizarTotalDeclaradoAjustado();
       });
 
       el.addEventListener('blur',()=>{
@@ -1617,51 +1710,57 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
         if(el===totalInput){
           totalVisual.textContent=formatCOP(v);
           letrasInput.value=numeroALetrasPesos(v);
-          if($('tula'))$('tula').value=formatCOP(v);
-          if($('billetes'))$('billetes').value=formatCOP(0);
         }
+        actualizarTotalDeclaradoAjustado();
       });
     });
 
     function numeroALetras(n){
       n=Math.floor(Number(n)||0);
-      if(n===0)return 'CERO';
-      const unidades=['','UNO','DOS','TRES','CUATRO','CINCO','SEIS','SIETE','OCHO','NUEVE','DIEZ','ONCE','DOCE','TRECE','CATORCE','QUINCE','DIECISÃ‰IS','DIECISIETE','DIECIOCHO','DIECINUEVE','VEINTE','VEINTIUNO','VEINTIDÃ“S','VEINTITRÃ‰S','VEINTICUATRO','VEINTICINCO','VEINTISÃ‰IS','VEINTISIETE','VEINTIOCHO','VEINTINUEVE'];
+      if(n<=0)return 'CERO';
+      const unidades=['','UNO','DOS','TRES','CUATRO','CINCO','SEIS','SIETE','OCHO','NUEVE','DIEZ','ONCE','DOCE','TRECE','CATORCE','QUINCE','DIECIS\u00C9IS','DIECISIETE','DIECIOCHO','DIECINUEVE','VEINTE','VEINTIUNO','VEINTID\u00D3S','VEINTITR\u00C9S','VEINTICUATRO','VEINTICINCO','VEINTIS\u00C9IS','VEINTISIETE','VEINTIOCHO','VEINTINUEVE'];
       const decenas=['','','','TREINTA','CUARENTA','CINCUENTA','SESENTA','SETENTA','OCHENTA','NOVENTA'];
       const centenas=['','CIENTO','DOSCIENTOS','TRESCIENTOS','CUATROCIENTOS','QUINIENTOS','SEISCIENTOS','SETECIENTOS','OCHOCIENTOS','NOVECIENTOS'];
-      function hasta999(x){
-        x=Math.floor(x);
-        if(x<30)return unidades[x];
-        if(x<100)return decenas[Math.floor(x/10)]+(x%10?' Y '+unidades[x%10]:'');
-        if(x===100)return 'CIEN';
-        return centenas[Math.floor(x/100)]+(x%100?' '+hasta999(x%100):'');
+      function apocoparUno(texto){return texto.replace(/VEINTIUNO$/,'VEINTI\u00DAN').replace(/UNO$/,'UN');}
+      function hasta999(valor,apocopar){
+        const x=Math.floor(valor);
+        let texto='';
+        if(x<30)texto=unidades[x];
+        else if(x<100)texto=decenas[Math.floor(x/10)]+(x%10?' Y '+unidades[x%10]:'');
+        else if(x===100)texto='CIEN';
+        else texto=centenas[Math.floor(x/100)]+(x%100?' '+hasta999(x%100,false):'');
+        return apocopar?apocoparUno(texto):texto;
       }
-      const millones=Math.floor(n/1000000);
-      const miles=Math.floor((n%1000000)/1000);
-      const resto=n%1000;
       const partes=[];
-      if(millones)partes.push(millones===1?'UN MILLÃ“N':hasta999(millones)+' MILLONES');
-      if(miles)partes.push(miles===1?'MIL':hasta999(miles)+' MIL');
-      if(resto)partes.push(hasta999(resto));
+      const milesDeMillones=Math.floor(n/1000000000); n%=1000000000;
+      const millones=Math.floor(n/1000000); n%=1000000;
+      const miles=Math.floor(n/1000); const resto=n%1000;
+      if(milesDeMillones)partes.push((milesDeMillones===1?'MIL':hasta999(milesDeMillones,true)+' MIL')+' MILLONES');
+      if(millones)partes.push((millones===1?'UN':hasta999(millones,true))+(millones===1?' MILL\u00D3N':' MILLONES'));
+      if(miles)partes.push(miles===1?'MIL':hasta999(miles,true)+' MIL');
+      if(resto)partes.push(hasta999(resto,false));
       return partes.join(' ');
     }
 
     function numeroALetrasPesos(valor){
       const n=Math.floor(Number(valor)||0);
+      if(n===1)return 'UN PESO M/CTE';
       const letras=numeroALetras(n);
       if(n>0 && n%1000000===0)return letras+' DE PESOS M/CTE';
-      return letras+' PESOS M/CTE';
+      return letras.replace(/VEINTIUNO$/,'VEINTI\u00DAN').replace(/UNO$/,'UN')+' PESOS M/CTE';
     }
 
     function datos(){
       aplicarDatosFijosPlanilla();
       actualizar();
-      const ids=['codigo','peaje','razon','moneda','lugarEntrega','recibe','ciudad','lugarRecibo','fecha','tipoPlanilla','concepto','obsValor','observaciones','entregadoNombre','entregadoFirma','revisadoNombre','revisadoFirma'];
+      const ids=['codigo','peaje','razon','moneda','lugarEntrega','recibe','ciudad','lugarRecibo','fecha','tipoPlanilla','concepto','obsValor','observaciones','entregadoNombre','entregadoFirma','revisadoNombre','revisadoFirma','sobrante','faltante'];
       const d={};
       ids.forEach(x=>d[x]=$(x).value.trim());
       d.total=parseMoney(totalInput.value);
       d.tula=parseMoney($('tula').value);
       d.billetes=parseMoney($('billetes').value);
+      d.sobrante=parseMoney($('sobrante').value);
+      d.faltante=parseMoney($('faltante').value);
       d.letras=letrasInput.value;
       d.tipoPlanilla=tipoRegistroPlanilla(d);
       return d;
@@ -1686,13 +1785,14 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
         Object.keys(r.row).forEach(k=>{
           const e=$(k);
           if(!e)return;
-          if(['total','tula','billetes'].includes(k))e.value=formatCOP(parseMoney(r.row[k]));
+          if(['total','tula','billetes','sobrante','faltante'].includes(k))e.value=formatCOP(parseMoney(r.row[k]));
           else e.value=r.row[k]??'';
         });
         aplicarDatosFijosPlanilla();
         bloquearCamposFijos();
         actualizar();
         actualizarAccionesAdmin();
+        if(transbankId)await agregarValidacionTransbankAPlanilla();
         msg.replaceChildren();
         if(openPreviewOnLoad) setTimeout(abrirVistaPrevia,250);
       }catch(e){
@@ -1708,10 +1808,10 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
       const cargando=etapa==='cargando';
       const imprimiendo=etapa==='imprimiendo';
       const titulo=cargando?'Cargando planilla...':imprimiendo?'Planilla guardada. Preparando impresion...':'Guardando planilla...';
-      const detalle=cargando?'Consultando los datos guardados.':imprimiendo?'Se abrirÃ¡ el diÃ¡logo de impresiÃ³n del navegador.':'Espere la confirmaciÃ³n del servidor antes de salir.';
+      const detalle=cargando?'Consultando los datos guardados.':imprimiendo?'Se abrirá el diálogo de impresión del navegador.':'Espere la confirmación del servidor antes de salir.';
       const pasos=!cargando && (!id || imprimiendo);
       msg.setAttribute('aria-busy','true');
-      const contenido='<div class="planilla-progress"><span class="planilla-progress-spinner" aria-hidden="true"></span><div><strong>'+titulo+'</strong><small>'+detalle+'</small>'+(pasos?'<div class="planilla-progress-steps" aria-hidden="true"><span class="'+(imprimiendo?'done':'active')+'">'+(imprimiendo?'âœ“ ':'1. ')+'Guardar</span><span class="'+(imprimiendo?'active':'')+'">2. Imprimir</span></div>':'')+'</div></div>';
+      const contenido='<div class="planilla-progress"><span class="planilla-progress-spinner" aria-hidden="true"></span><div><strong>'+titulo+'</strong><small>'+detalle+'</small>'+(pasos?'<div class="planilla-progress-steps" aria-hidden="true"><span class="'+(imprimiendo?'done':'active')+'">'+(imprimiendo?'✓ ':'1. ')+'Guardar</span><span class="'+(imprimiendo?'active':'')+'">2. Imprimir</span></div>':'')+'</div></div>';
       if(cargando){msg.innerHTML=contenido;return;}
       msg.innerHTML='';
       $('saveProgressContent').innerHTML=contenido;
@@ -1739,14 +1839,14 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
       msg.innerHTML='';
       msg.setAttribute('aria-busy','false');
       if(embeddedEdit && window.parent && window.parent!==window){
-        window.parent.postMessage({source:'zima-planilla',type:'duplicate',message:resultado.error || 'CÃ³digo duplicado. Edite la planilla existente.'}, '*');
+        window.parent.postMessage({source:'zima-planilla',type:'duplicate',message:resultado.error || 'Código duplicado. Edite la planilla existente.'}, '*');
       }
       const abrir=await ZimaUI.confirm({
         tone:'warning',sound:'warning',danger:false,
         title:resultado.code==='FECHA_DUPLICADA'?'Advertencia: fecha ya registrada':'Advertencia: planilla duplicada',
-        message:resultado.code==='FECHA_DUPLICADA'?'Ya hay una planilla del mismo tipo y fecha para este peaje. Cambiar el cÃ³digo no permite crear otra. Abra la existente para revisar sus datos.':'Ya existe una planilla con este cÃ³digo. No se guardÃ³ una nueva planilla. Abra la existente para corregir o actualizar sus datos.',
-        detail:resultado.error || 'Revise el cÃ³digo antes de continuar.',
-        confirmText:resultado.existingId?'Abrir planilla existente':'Revisar cÃ³digo',
+        message:resultado.code==='FECHA_DUPLICADA'?'Ya hay una planilla del mismo tipo y fecha para este peaje. Cambiar el código no permite crear otra. Abra la existente para revisar sus datos.':'Ya existe una planilla con este código. No se guardó una nueva planilla. Abra la existente para corregir o actualizar sus datos.',
+        detail:resultado.error || 'Revise el código antes de continuar.',
+        confirmText:resultado.existingId?'Abrir planilla existente':'Revisar código',
         cancelText:'Cerrar aviso'
       });
       if(abrir && resultado.existingId)go('planilla.html?id='+encodeURIComponent(resultado.existingId));
@@ -1769,7 +1869,7 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
       d.tipoPlanilla=tipoRegistroPlanilla(d);
       const fechaValidada=new Date(d.fecha+'T12:00:00Z');
       if(!/^\d{4}-\d{2}-\d{2}$/.test(d.fecha)||isNaN(fechaValidada.getTime())||fechaValidada.toISOString().slice(0,10)!==d.fecha||d.fecha>fechaHoyPlanilla()){
-        ZimaUI.notice(msg,'Verifique la fecha: debe ser vÃ¡lida y no puede ser futura. Use la fecha del recaudo o de la visita de TransBank para el recambio.','error');
+        ZimaUI.notice(msg,'Verifique la fecha: debe ser válida y no puede ser futura. Use la fecha del recaudo o de la visita de TransBank para el recambio.','error');
         return;
       }
       if(!d.peaje||!d.fecha||d.total<=0){
@@ -1794,7 +1894,7 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
             (!id || String(fila.id)!==String(id)));
           if(duplicada){
             await mostrarAvisoDuplicado({
-              error:'Ya existe una planilla con este cÃ³digo. Abra la planilla existente para editarla y ajustar sus datos.',
+              error:'Ya existe una planilla con este código. Abra la planilla existente para editarla y ajustar sus datos.',
               existingId:duplicada.id
             });
             return;
@@ -1823,19 +1923,19 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
           return;
         }
         if(!r || !r.ok)throw Error(r && r.error || 'No se pudo confirmar el guardado.');
-        if(!r.row || !r.row.id)throw Error('El servidor no devolviÃ³ la identificaciÃ³n de la planilla guardada.');
+        if(!r.row || !r.row.id)throw Error('El servidor no devolvió la identificación de la planilla guardada.');
         guardada=true;
         void ZimaUI.playSaveSound();
         id=r.row.id;
         Object.keys(r.row).forEach(k=>{
           const campo=$(k);
-          if(campo && 'value' in campo)campo.value=['total','tula','billetes'].includes(k)?formatCOP(parseMoney(r.row[k])):(r.row[k]??'');
+          if(campo && 'value' in campo)campo.value=['total','tula','billetes','sobrante','faltante'].includes(k)?formatCOP(parseMoney(r.row[k])):(r.row[k]??'');
         });
         estadoActual=normalizarEstado(r.row.estado)||estadoActual||'APROBADO';
         actualizar();
         if(!editando){
           mostrarProgresoPlanilla('imprimiendo');
-          ZimaUI.busy('saveBtn',true,'Preparando impresiÃ³n...');
+          ZimaUI.busy('saveBtn',true,'Preparando impresión...');
           cerrarProgresoGuardado();
           await imprimirDesdeVistaPrevia();
         }
@@ -1845,9 +1945,9 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
           const irAlHistorial=await ZimaUI.confirm({
             tone:'success',danger:false,
             title:editando?'Cambios guardados':'Planilla guardada',
-            message:'Puede consultar su planilla en el historial. Para registrar otra, cierre este aviso y use Â«Limpiar y crear nuevaÂ». Si necesita corregir esta planilla, edite sus datos; no necesita crear una nueva.',
-            detail:'CÃ³digo de planilla: '+String(r.row.codigo || ''),
-            confirmText:'Ir al historial',cancelText:'Continuar aquÃ­'
+            message:'Puede consultar su planilla en el historial. Para registrar otra, cierre este aviso y use «Limpiar y crear nueva». Si necesita corregir esta planilla, edite sus datos; no necesita crear una nueva.',
+            detail:'Código de planilla: '+String(r.row.codigo || ''),
+            confirmText:'Ir al historial',cancelText:'Continuar aquí'
           });
           if(irAlHistorial)go('historial.html');
         }
@@ -1869,7 +1969,7 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
             message:e.message || 'No fue posible actualizar la planilla.'
           }, '*');
         }
-        ZimaUI.notice(msg,guardada?'La planilla quedÃ³ guardada. No se pudo abrir la impresiÃ³n: '+e.message+' Use Â«Volver a imprimirÂ»; no necesita guardarla otra vez. Puede consultarla en el historial y editarla para ajustar sus datos si se equivocÃ³; no necesita crear una nueva.':e.message,'error');
+        ZimaUI.notice(msg,guardada?'La planilla quedó guardada. No se pudo abrir la impresión: '+e.message+' Use «Volver a imprimir»; no necesita guardarla otra vez. Puede consultarla en el historial y editarla para ajustar sus datos si se equivocó; no necesita crear una nueva.':e.message,'error');
       }finally{
         cerrarProgresoGuardado();
         window.__zimaSavingPlanilla=false;
@@ -1886,7 +1986,7 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
       const codigo=($('codigo')&&$('codigo').value)||'esta planilla';
       const confirmar=await ZimaUI.confirm({
         title:'Anular planilla',
-        message:'Esta planilla pasarÃ¡ a estado ANULADA. El cambio quedarÃ¡ registrado en auditorÃ­a y se enviarÃ¡ correo de seguimiento si el usuario tiene email configurado.',
+        message:'Esta planilla pasará a estado ANULADA. El cambio quedará registrado en auditoría y se enviará correo de seguimiento si el usuario tiene email configurado.',
         detail:'C\u00f3digo: '+codigo,
         confirmText:'Anular planilla',
         cancelText:'Conservar planilla',
@@ -1910,8 +2010,8 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
       if(!id || !esGranAdministradorSesion() || estadoActual!=='ANULADA')return;
       const confirmar=await ZimaUI.confirm({
         title:'Restaurar planilla',
-        message:'La planilla volverÃ¡ al estado APROBADO y dejarÃ¡ de estar anulada.',
-        detail:'CÃ³digo: '+(($('codigo')&&$('codigo').value)||'esta planilla'),
+        message:'La planilla volverá al estado APROBADO y dejará de estar anulada.',
+        detail:'Código: '+(($('codigo')&&$('codigo').value)||'esta planilla'),
         confirmText:'Restaurar planilla',
         cancelText:'Cancelar'
       });
@@ -1958,6 +2058,8 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
       clone.removeAttribute('id');
       clone.removeAttribute('inert');
       copiarValoresAlClon(clone);
+      configurarQrAutenticidad(clone);
+      if(!id)clone.querySelector('#planillaAuthFooter')?.remove();
       return clone;
     }
 
@@ -1965,7 +2067,7 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
       try{
         const page=$('previewPage');
         if(!page || !$('printPreview')){
-          throw new Error('No se pudo cargar el mÃ³dulo de vista previa.');
+          throw new Error('No se pudo cargar el módulo de vista previa.');
         }
         const clone=construirDocumentoImpresion();
         page.replaceChildren(clone);
@@ -1985,11 +2087,11 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
     }
 
     async function imprimirDesdeVistaPrevia(){
-      if(window.__zimaPrintingPlanilla)throw new Error('Ya se estÃ¡ preparando una impresiÃ³n.');
+      if(window.__zimaPrintingPlanilla)throw new Error('Ya se está preparando una impresión.');
       let frame;
       try{
         window.__zimaPrintingPlanilla=true;
-        ZimaUI.busy('previewPrintBtn',true,'Preparando impresiÃ³n...');
+        ZimaUI.busy('previewPrintBtn',true,'Preparando impresión...');
         const clone=construirDocumentoImpresion();
         frame=document.createElement('iframe');
         frame.setAttribute('aria-hidden','true');
@@ -2003,7 +2105,7 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
         document.body.appendChild(frame);
 
         const printDocument=frame.contentDocument;
-        if(!printDocument) throw new Error('No se pudo preparar el documento de impresiÃ³n.');
+        if(!printDocument) throw new Error('No se pudo preparar el documento de impresión.');
 
         printDocument.open();
         printDocument.close();
@@ -2018,13 +2120,13 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
         printDocument.head.appendChild(viewport);
 
         const title=printDocument.createElement('title');
-        title.textContent='Planilla ZIMA 360 - ImpresiÃ³n';
+        title.textContent='Planilla ZIMA 360 - Impresión';
         printDocument.head.appendChild(title);
 
         const estilos=Array.from(document.querySelectorAll('link[rel="stylesheet"]')).map(link=>new Promise((resolve,reject)=>{
           const copia=link.cloneNode(true);
           copia.onload=resolve;
-          copia.onerror=()=>reject(new Error('No se pudieron cargar los estilos de impresiÃ³n.'));
+          copia.onerror=()=>reject(new Error('No se pudieron cargar los estilos de impresión.'));
           printDocument.head.appendChild(copia);
         }));
 
@@ -2036,11 +2138,11 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
         printStyle.textContent=[
           'html,body{background:#fff!important;margin:0!important;padding:0!important;}',
           'body{font-family:Arial,Helvetica,sans-serif;}',
-          '.planilla{display:flex!important;flex-direction:column!important;width:203mm!important;max-width:203mm!important;min-height:263mm!important;box-sizing:border-box!important;margin:0 auto!important;box-shadow:none!important;font-size:12px!important;transform:none!important;zoom:1!important;}.planilla>.row:not(:first-child){flex:1 1 auto!important;}.planilla .col12{width:100%!important}.planilla .col8{width:66.6667%!important}.planilla .col6{width:50%!important}.planilla .col5{width:41.6667%!important}.planilla .col4{width:33.3333%!important}.planilla .col3{width:25%!important}.planilla .col2{width:16.6667%!important;}',
+          '.planilla{display:flex!important;flex-direction:column!important;width:195mm!important;max-width:195mm!important;min-height:259mm!important;box-sizing:border-box!important;margin:0 auto!important;box-shadow:none!important;font-size:11px!important;transform:none!important;zoom:.95;}.planilla>.row:not(:first-child){flex:0 0 auto!important;}.planilla .col12{width:100%!important}.planilla .col8{width:66.6667%!important}.planilla .col6{width:50%!important}.planilla .col5{width:41.6667%!important}.planilla .col4{width:33.3333%!important}.planilla .col3{width:25%!important}.planilla .col2{width:16.6667%!important;}',
           '.no-print,.sidebar,.top,.toolbar,.notice,.print-preview-backdrop{display:none!important;}',
-          '#doc .cell{box-sizing:border-box!important;padding:8px 9px!important;min-height:48px!important;} #doc label{font-size:10px!important;margin-bottom:4px!important;} #doc input,#doc select,#doc textarea{padding:6px 7px!important;font-size:12px!important;} #doc textarea{min-height:38px!important;} #doc .section{padding:7px 9px!important;font-size:11px!important;} #doc .sig{min-height:82px!important;} #doc .money{font-size:18px!important;} #doc .amount-words input{font-size:12px!important;}',
-          '@page{size:letter portrait;margin:6mm;}',
-          '@media print{html,body{width:auto!important;height:auto!important;} body{margin:0!important;} .planilla{width:203mm!important;max-width:203mm!important;zoom:1!important;transform:none!important;} .doc-brand-cell{min-height:80px!important;height:80px!important;overflow:hidden!important;} #doc .doc-brand-cell{padding:4px 6px!important;} .doc-brand-logo.zima{width:58px!important;height:46px!important;} .doc-brand-logo.zima img{width:56px!important;height:44px!important;} .doc-brand-logo.ani{width:46px!important;height:46px!important;} .doc-brand-logo.ani img{width:38px!important;height:44px!important;}.doc-brand-logos.rio-magdalena .doc-brand-logo.zima{width:40px!important;height:34px!important;}.doc-brand-logos.rio-magdalena .doc-brand-logo.zima img{width:38px!important;height:34px!important;}.doc-brand-logos.rio-magdalena .doc-brand-logo.ani{width:112px!important;height:36px!important;border-left:0!important;padding-left:0!important;}.doc-brand-logos.rio-magdalena .doc-brand-logo.ani img{width:110px!important;height:36px!important;}}'
+          '#doc .cell{box-sizing:border-box!important;padding:5px 6px!important;min-height:40px!important;} #doc label{font-size:9px!important;margin-bottom:3px!important;} #doc input,#doc select,#doc textarea{padding:4px 6px!important;font-size:11px!important;} #doc textarea{min-height:32px!important;} #doc .section{padding:5px 7px!important;font-size:10px!important;} #doc .sig{min-height:68px!important;} #doc .money{font-size:16px!important;} #doc .amount-words input{font-size:11px!important;}',
+          '@page{size:letter portrait;margin:10mm;}',
+          '@media print{html,body{width:auto!important;height:auto!important;overflow:hidden!important;} body{margin:0!important;} .planilla{width:195mm!important;max-width:195mm!important;transform:none!important;break-inside:avoid!important;page-break-inside:avoid!important;} .doc-brand-cell{min-height:80px!important;height:80px!important;overflow:hidden!important;} #doc .doc-brand-cell{padding:4px 6px!important;} .doc-brand-logo.zima{width:58px!important;height:46px!important;} .doc-brand-logo.zima img{width:56px!important;height:44px!important;} .doc-brand-logo.ani{width:46px!important;height:46px!important;} .doc-brand-logo.ani img{width:38px!important;height:44px!important;}.doc-brand-logos.rio-magdalena .doc-brand-logo.zima{width:40px!important;height:34px!important;}.doc-brand-logos.rio-magdalena .doc-brand-logo.zima img{width:38px!important;height:34px!important;}.doc-brand-logos.rio-magdalena .doc-brand-logo.ani{width:112px!important;height:36px!important;border-left:0!important;padding-left:0!important;}.doc-brand-logos.rio-magdalena .doc-brand-logo.ani img{width:110px!important;height:36px!important;}}'
         ].join('');
         printDocument.head.appendChild(printStyle);
 
@@ -2053,7 +2155,7 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
           },1000);
         };
 
-        // Esperar estilos, fuentes y logos antes de abrir el diÃ¡logo.
+        // Esperar estilos, fuentes y logos antes de abrir el diálogo.
         const imagenes=Array.from(printDocument.images).map(imagen=>{
           if(imagen.decode)return imagen.decode();
           return new Promise((resolve,reject)=>{
@@ -2066,10 +2168,18 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
         try{
           await Promise.race([
             Promise.all([...estilos,...imagenes]).then(()=>printDocument.fonts?printDocument.fonts.ready:undefined),
-            new Promise((_,reject)=>{temporizador=setTimeout(()=>reject(new Error('Se agotÃ³ el tiempo al preparar el documento.')),15000);})
+            new Promise((_,reject)=>{temporizador=setTimeout(()=>reject(new Error('Se agotó el tiempo al preparar el documento.')),15000);})
           ]);
         }finally{clearTimeout(temporizador);}
         await new Promise(resolve=>setTimeout(resolve,100));
+        const planillaImpresion=printDocument.querySelector('.planilla');
+        if(planillaImpresion){
+          const altoDisponiblePx=(279.4-20)*96/25.4;
+          const borde=planillaImpresion.getBoundingClientRect();
+          const finalContenido=Math.max(borde.bottom,...Array.from(planillaImpresion.children).map(el=>el.getBoundingClientRect().bottom));
+          const altoContenidoPx=Math.max(planillaImpresion.scrollHeight,finalContenido-borde.top);
+          planillaImpresion.style.zoom=String(Math.min(.95,altoDisponiblePx/altoContenidoPx*.96));
+        }
         frame.contentWindow.addEventListener('afterprint',cleanup,{once:true});
         frame.contentWindow.focus();
         frame.contentWindow.print();
@@ -2087,10 +2197,10 @@ async function syncRows(){const r=await apiGet('list');if(!r.ok)throw Error(r.er
     async function imprimir(){
       if(!id || window.__zimaSavingPlanilla || window.__zimaPrintingPlanilla)return;
       try{
-        ZimaUI.busy('printBtn',true,'Preparando impresiÃ³n...');
+        ZimaUI.busy('printBtn',true,'Preparando impresión...');
         await imprimirDesdeVistaPrevia();
       }catch(e){
-        ZimaUI.notice(msg,'No se pudo abrir la impresiÃ³n: '+e.message,'error');
+        ZimaUI.notice(msg,'No se pudo abrir la impresión: '+e.message,'error');
       }finally{ZimaUI.busy('printBtn',false);}
     }
 

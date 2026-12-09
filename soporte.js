@@ -1,6 +1,6 @@
 (function(){
   'use strict';
-  const API_URL='https://script.google.com/macros/s/AKfycbwh-qYZ-S5j8NkWAw0Vv8AbBejyRqcbGwsBZqlpcNqnTVIAYUctODytezRAE7dXXMB3GQ/exec';
+  const API_URL='https://script.google.com/macros/s/AKfycbzPa0IjMfYyHUJRYUb4zp0D2UuPUIAdz-TMEkmk9vl-6X_XJlN4wA-EVWJJirTNMonmUQ/exec';
   const $=id=>document.getElementById(id);
   const esc=ZimaUI.escapeHtml;
   const session=ZimaUI.getSupportSession();
